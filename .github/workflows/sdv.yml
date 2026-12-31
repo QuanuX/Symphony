@@ -88,3 +88,48 @@ jobs:
               tail -n 5 "$log" | cut -c1-240
             done
           fi
+      - name: Exercise the installed qxctl SBV boundary
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/sbv"
+          mkdir -m 700 "$work/go-tmp"
+          (
+            cd tools/qxctl
+            GOWORK=off GOENV=off TMPDIR="$work/go-tmp" SYMPHONY_SBV_TEST_PREFIX="$work/prefix" \
+              go test -mod=readonly -p 1 -parallel 1 -count=1 -json -run '^TestSBVInstalledBoundary$' ./internal/knowledgeengine
+          ) > "$work/installed-go.jsonl" || { tail -n 12 "$work/installed-go.jsonl"; exit 1; }
+          jq -se 'any(.[]; .Test == "TestSBVInstalledBoundary" and .Action == "pass") and
+            all(.[]; .Action != "skip" and .Action != "fail") and last.Action == "pass"' "$work/installed-go.jsonl"
+          test -z "$(git status --porcelain)"
+      - name: Check the installed evidence before archiving
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/sbv/process"
+          test "$(cat outputs/source-commit.txt)" = "$GITHUB_SHA"
+          test ! -s outputs/source-working-diff.txt
+          jq -e '
+            .status == "passed" and .check_count == (.checks | length) and .check_count >= 88 and
+            (.receipt | test("^sha256:[0-9a-f]{64}$")) and
+            ([.executables | .native, .qxctl, .sov_stdio_adapter, .sdv_bridge] |
+              all(type == "string" and test("^[0-9a-f]{64}$"))) and
+            .sdv_bridge.read_route == "standby" and .sdv_bridge.rejected_future_reads == 15 and
+            .sdv_bridge.source_sha256 == .data.source_sha256 and
+            .sdv_bridge.delivered_events == 15 and .sdv_bridge.known_through == 15
+          ' evidence.json
+      - name: Retain synthetic SBV qualification evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sdv-sbv-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/sbv/native.xml
+            ${{ runner.temp }}/sbv/installed-go.jsonl
+            ${{ runner.temp }}/sbv/required
+            ${{ runner.temp }}/sbv/registered
+            ${{ runner.temp }}/sbv/discovered.json
+            ${{ runner.temp }}/sbv/process/evidence.json
+            ${{ runner.temp }}/sbv/process/evidence.pending.json
+            ${{ runner.temp }}/sbv/process/logs
+            ${{ runner.temp }}/sbv/process/outputs
+          retention-days: 14
+          if-no-files-found: error
