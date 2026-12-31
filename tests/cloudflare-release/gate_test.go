@@ -131,3 +131,72 @@ func TestInventoryAndSupportMatrixMatchOwner(t *testing.T) {
 		}
 	}
 }
+
+// The upstream miniflare descriptor retains its original dependency. Check the
+// package that npm actually resolves, including any nested copies.
+func TestCloudflareBundleWebSocketClosure(t *testing.T) {
+	root := filepath.Join("..", "..", "knowledge", "sov", "cloudflare")
+	load := func(name string, out any) string {
+		t.Helper()
+		b, err := os.ReadFile(filepath.Join(root, name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = json.Unmarshal(b, out); err != nil {
+			t.Fatal(err)
+		}
+		return fmt.Sprintf("%x", sha256.Sum256(b))
+	}
+	var pkg struct {
+		Dependencies map[string]string
+		Overrides    map[string]map[string]string
+	}
+	var lock struct {
+		Packages map[string]struct{ Version, Integrity string }
+	}
+	var manifest struct {
+		CF struct {
+			Version, Integrity string
+			Lock               string `json:"lock_digest"`
+		}
+		Update struct {
+			Package string `json:"package_sha256"`
+		} `json:"security_update"`
+		Bundle string `json:"toolchain_bundle_digest"`
+	}
+	var owner struct {
+		Offline  []string `json:"qualified_offline_toolchains"`
+		Resource []string `json:"qualified_resource_toolchains"`
+	}
+	load("c0/manifest.json", &manifest)
+	load("owner.json", &owner)
+	if load("c0/package.json", &pkg) != manifest.Update.Package ||
+		"sha256:"+load("c0/package-lock.json", &lock) != manifest.CF.Lock {
+		t.Fatal("dependency files do not match C0 manifest")
+	}
+	cf := lock.Packages["node_modules/cf"]
+	if cf.Version != "1.0.0-beta.28" || pkg.Dependencies["cf"] != cf.Version || cf.Version != manifest.CF.Version || cf.Integrity != manifest.CF.Integrity {
+		t.Fatal("selected cf package changed")
+	}
+	const patched = "8.23.4"
+	if pkg.Overrides["miniflare"]["ws"] != patched {
+		t.Fatal("missing exact ws override")
+	}
+	copies := 0
+	for p, info := range lock.Packages {
+		if strings.HasSuffix("/"+p, "/node_modules/ws") {
+			copies++
+			if info.Version != patched || !strings.HasPrefix(info.Integrity, "sha512-") {
+				t.Fatalf("unreviewed ws package at %s", p)
+			}
+		}
+	}
+	if copies == 0 {
+		t.Fatal("no resolved ws dependency")
+	}
+	for _, ids := range [][]string{owner.Offline, owner.Resource} {
+		if len(ids) != 1 || len(manifest.Bundle) != 71 || ids[0] != manifest.Bundle {
+			t.Fatal("requalify the selected C0 bundle for both adapter paths")
+		}
+	}
+}

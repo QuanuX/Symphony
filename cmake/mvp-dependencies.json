@@ -24005,7 +24005,7 @@
     },
     {
       "path": "knowledge/sov/cloudflare/owner.json",
-      "sha256": "14b667dca8ea7414507431a47183254fe9e5634fcb687ae63ddff73badfc4f74"
+      "sha256": "958a62855fe82a3d75056cfd7312be2febd87c381f0fc12ded4ae5436de8fed6"
     },
     {
       "path": "knowledge/sov/cloudflare/schemas/capability.describe.input_schema.json",
@@ -24293,11 +24293,11 @@
     },
     {
       "path": "knowledge/sov/cloudflare/c0/manifest.json",
-      "sha256": "f290f1e4657c97fce69b41132366ac669dffc018a01c57cabd910362e3d11237"
+      "sha256": "52ec07ecfa8140da88d609bd479d4c17c47103f3251df94a7da66a79fdc34a23"
     },
     {
       "path": "knowledge/sov/cloudflare/c0/package-lock.json",
-      "sha256": "07aefa1e36bd78c04a1e1315a4ba866109300c056b60ac4ef74458fbdcf9d7df"
+      "sha256": "894802064083a7178a8340dc2a6d4fb99ad68e7b0581a943e75b1b759e51b1c1"
     },
     {
       "path": "tools/sov-transport-profile-admin/FEATURES.md",
@@ -25201,7 +25201,7 @@
     },
     {
       "path": "tests/cloudflare-release/gate_test.go",
-      "sha256": "c33a7536e928a91cca47cd6a87420440d90b91fafd8639f0edc29f20b1182981"
+      "sha256": "27d28b457d81b744f445e934a7e74a0f299ec748b8b824e44e9f02d1b9929394"
     },
     {
       "path": "tests/cloudflare-release/manifest.json",
@@ -25209,7 +25209,7 @@
     },
     {
       "path": "tests/cloudflare-release/support-matrix.json",
-      "sha256": "ad9c3efd56bdf4f50df860914c3bb16fc6beb4bc7d588fcbcf2b13bd74b01c03"
+      "sha256": "36bced5a7df88739544d264df47f794c8ebec25afa6d10e749791fd72cb4d5f1"
     },
     {
       "path": "knowledge/sov/cloudflare/I6-QUALIFICATION.md",
