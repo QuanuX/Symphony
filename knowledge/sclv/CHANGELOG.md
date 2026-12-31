@@ -17445,3 +17445,160 @@ This PR authorizes none of the following:
   - `../integration-180-182/latest-analyses.json`
 - non_authorizations:
   - `No launch clearance, vulnerability dismissal, production provider activation, artifact publication, native Windows support or physical DGX/GPU qualification.`
+
+- record_id: `SCLV-CHG-20261231-sdv-source-beta`
+- record_version: `3`
+- title: `Introduce Symphony Data Vector on its independent public source branch`
+- status: `canonical`
+- date: `2026-12-31`
+- change_started_at: `2026-12-31T17:27:34Z`
+- change_completed_at: `2026-12-31T17:50:04Z`
+- recorded_at: `2026-12-31T17:50:38Z`
+- recording_disposition: `post_merge`
+- recovery_reason: `not_applicable`
+- change_type: `implementation_change`
+- change_request_state: `not_applicable`
+- change_request_provider: `not_applicable`
+- change_request_id: `not_applicable`
+- change_request_reference: `not_applicable`
+- change_request_absence_reason: `Direct authorization for a source branch independent of main. No pull request or default-branch merge.`
+- revision_scheme: `git-sha1`
+- revision_value: `2f6ecc1ee42054743545aea56a830598ad8af708`
+- tree_digest: `sha256:45aed6d50ca4414293a62a100bf1af58ca42a333e4c2d6daad6ca9cdb8f4790a`
+- ratification_subject: `Duncan (Architect)`
+- ratification_permission: `authorize_sdv_source_branch_with_qxctl_and_graphql`
+- ratification_method: `explicit-user-instruction`
+- ratification_evidence_reference: `../SDV/public-beta/RATIFICATION.json`
+- ratification_evidence_digest: `sha256:5b4f466268d95deaf144b42933f8a9faf33be84a102acbabd67e9ab8acbecf00`
+- affected_surfaces:
+  - `.github/workflows/sdv.yml`
+  - `README.md`
+  - `knowledge/ARCHITECTURE.md`
+  - `knowledge/FEATURE-ADMINISTRATION-PROFILE.json`
+  - `knowledge/FEATURE-ADMINISTRATION-PROFILE.md`
+  - `knowledge/MANIFEST.md`
+  - `knowledge/SLANG.md`
+  - `knowledge/sdv/ADMISSION.md`
+  - `knowledge/sdv/INTENT.md`
+  - `knowledge/sdv/MANIFEST.md`
+  - `knowledge/sdv/SKILL.md`
+  - `knowledge/sdv/SPEC.md`
+  - `knowledge/skvi/INDEX.md`
+  - `knowledge/ssfv/COVERAGE.md`
+  - `knowledge/ssfv/REGISTRY.md`
+  - `libraries/README.md`
+  - `libraries/sdv-cpp/FEATURES.md`
+  - `libraries/sdv-cpp/INTENT.md`
+  - `libraries/sdv-cpp/MANIFEST.md`
+  - `libraries/sdv-cpp/README.md`
+  - `libraries/sdv-cpp/SKILL.md`
+  - `libraries/sdv-cpp/SPEC.md`
+  - `libraries/sdv-cpp/replay/CMakeLists.txt`
+  - `libraries/sdv-cpp/replay/README.md`
+  - `libraries/sdv-cpp/replay/cmake/SymphonySDVReplayConfig.cmake.in`
+  - `libraries/sdv-cpp/replay/examples/late.cpp`
+  - `libraries/sdv-cpp/replay/include/sdv/replay/cut.hpp`
+  - `libraries/sdv-cpp/replay/include/sdv/replay/sbv.hpp`
+  - `libraries/sdv-cpp/replay/include/sdv/replay/sdk.hpp`
+  - `libraries/sdv-cpp/replay/src/replay.cpp`
+  - `libraries/sdv-cpp/replay/src/sbv.cpp`
+  - `libraries/sdv-cpp/replay/tests/check.hpp`
+  - `libraries/sdv-cpp/replay/tests/consumer/CMakeLists.txt`
+  - `libraries/sdv-cpp/replay/tests/replay.cpp`
+  - `libraries/sdv-cpp/replay/tests/sbv.cpp`
+  - `libraries/sdv-cpp/replay/tests/sdk.cpp`
+  - `libraries/sdv-cpp/sdk/CMakeLists.txt`
+  - `libraries/sdv-cpp/sdk/README.md`
+  - `libraries/sdv-cpp/sdk/include/sdv/conformance.hpp`
+  - `libraries/sdv-cpp/sdk/include/sdv/hivedb.hpp`
+  - `libraries/sdv-cpp/sdk/include/sdv/provider.hpp`
+  - `libraries/sdv-cpp/sdk/include/sdv/reference.hpp`
+  - `libraries/sdv-cpp/sdk/tests/conformance.cpp`
+  - `libraries/sdv-cpp/sdk/tests/records.cpp`
+  - `libraries/sdv-cpp/sdk/tests/scratch.sh`
+  - `modules/sdv-hivedb/CMakeLists.txt`
+  - `modules/sdv-hivedb/FEATURES.md`
+  - `modules/sdv-hivedb/INSTALL.md`
+  - `modules/sdv-hivedb/INTENT.md`
+  - `modules/sdv-hivedb/MANIFEST.md`
+  - `modules/sdv-hivedb/README.md`
+  - `modules/sdv-hivedb/SKILL.md`
+  - `modules/sdv-hivedb/SPEC.md`
+  - `modules/sdv-hivedb/graphql/README.md`
+  - `modules/sdv-hivedb/graphql/fixture.js`
+  - `modules/sdv-hivedb/graphql/index.js`
+  - `modules/sdv-hivedb/graphql/package-lock.json`
+  - `modules/sdv-hivedb/graphql/package.json`
+  - `modules/sdv-hivedb/graphql/provider.js`
+  - `modules/sdv-hivedb/graphql/qualification.js`
+  - `modules/sdv-hivedb/graphql/query-test.js`
+  - `modules/sdv-hivedb/graphql/query.js`
+  - `modules/sdv-hivedb/graphql/record.mjs`
+  - `modules/sdv-hivedb/graphql/schema.graphql`
+  - `modules/sdv-hivedb/graphql/session.js`
+  - `modules/sdv-hivedb/graphql/test.js`
+  - `modules/sdv-hivedb/providers/README.md`
+  - `modules/sdv-hivedb/providers/query/CMakeLists.txt`
+  - `modules/sdv-hivedb/providers/query/PROTOCOL.md`
+  - `modules/sdv-hivedb/providers/query/inventory.sh`
+  - `modules/sdv-hivedb/providers/query/main.cpp`
+  - `modules/sdv-hivedb/providers/query/query.cpp`
+  - `modules/sdv-hivedb/providers/query/tests/extensions.sh`
+  - `modules/sdv-hivedb/providers/query/tests/record.sh`
+  - `modules/sdv-hivedb/providers/snapshot/CMakeLists.txt`
+  - `modules/sdv-hivedb/providers/snapshot/SPEC.md`
+  - `modules/sdv-hivedb/providers/snapshot/cmake/fingerprint.cmake`
+  - `modules/sdv-hivedb/providers/snapshot/examples/ticks.manifest`
+  - `modules/sdv-hivedb/providers/snapshot/src/main.cpp`
+  - `modules/sdv-hivedb/providers/snapshot/src/protocol.hpp`
+  - `modules/sdv-hivedb/providers/snapshot/src/verify.cpp`
+  - `modules/sdv-hivedb/providers/snapshot/src/verify.hpp`
+  - `modules/sdv-hivedb/providers/snapshot/tests/closed.sh`
+  - `modules/sdv-hivedb/tests/companion-fixture.sh`
+  - `modules/sdv-hivedb/tests/companion.sh`
+  - `modules/sdv-hivedb/tests/snapshot.mjs`
+  - `modules/sdv-hivedb/tests/verify.sh`
+  - `tools/qxctl/COMMANDS.json`
+  - `tools/qxctl/COMMANDS.md`
+  - `tools/qxctl/INTENT.md`
+  - `tools/qxctl/MANIFEST.md`
+  - `tools/qxctl/README.md`
+  - `tools/qxctl/SKILL.md`
+  - `tools/qxctl/cmd/qxctl/cli_errors.go`
+  - `tools/qxctl/cmd/qxctl/command_manifest_test.go`
+  - `tools/qxctl/cmd/qxctl/commands.go`
+  - `tools/qxctl/cmd/qxctl/sdv.go`
+  - `tools/qxctl/cmd/qxctl/sdv_follow.go`
+  - `tools/qxctl/cmd/qxctl/sdv_follow_test.go`
+  - `tools/qxctl/cmd/qxctl/sdv_query.go`
+  - `tools/qxctl/cmd/qxctl/sdv_query_test.go`
+  - `tools/qxctl/cmd/qxctl/sdv_session.go`
+  - `tools/qxctl/cmd/qxctl/sdv_session_test.go`
+  - `tools/qxctl/cmd/qxctl/sdv_test.go`
+- skvi_references:
+  - `knowledge/sdv/SPEC.md`
+  - `knowledge/sdv/ADMISSION.md`
+  - `libraries/sdv-cpp/SPEC.md`
+  - `modules/sdv-hivedb/SPEC.md`
+  - `tools/qxctl/MANIFEST.md`
+- change_summary: |
+    Add the SDV owner contracts, local C++ SDK, pinned HiveDB reads, qxctl commands, persisted GraphQL queries and reproducible decision views on the sdv branch.
+- relationship_changes: |
+    SDV delegates native storage to selected providers. The SBV adapter presents an admitted order-book prefix to a strategy callback. SQV research responsibilities stay with their existing owners.
+- doctrine_changes: |
+    Extend optional composition through an explicit provider profile. No data service or transport is compulsory.
+- compatibility_consequences: |
+    The existing beta packages are unchanged. The optional local singleton-record interface has separate mutation authority. Both client adapters remain read-only.
+- publication_consequences: |
+    Source beta on the sdv branch only. Distribution channels, published tags and the default branch remain unchanged.
+- projection_consequences: |
+    Route three Contract Quads and twelve qxctl commands. Align the coverage inventory with the existing SSH adapter registration. Regenerate registry digests, administration policy and root summary.
+- notes: |
+    The completion timestamp refers to integration into the selected source branch. Local evidence includes scratch-store qualification, a strategy callback and adversarial input tests. No main merge or deployment is implied.
+- evidence:
+  - `modules/sdv-hivedb/tests/verify.sh`
+  - `libraries/sdv-cpp/replay/tests/sbv.cpp`
+  - `libraries/sdv-cpp/sdk/tests/records.cpp`
+  - `knowledge/sdv/ADMISSION.md`
+- non_authorizations:
+  - `No deployment, replica promotion, exchange order, registry submission, replacement of frozen artifacts or change to main.`
