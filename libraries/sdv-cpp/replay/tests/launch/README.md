@@ -37,11 +37,12 @@ A successful standalone bridge run qualifies only the capture and projection. Re
 
 The event stream is written independently to two directories. The test reads the first request, renames the primary out of service and replays the selected prefix through the pinned read-only standby. The metadata stream remains available. Both event stores share a machine and a filesystem. Loss of the primary path tests the read selection rule, with no claim about host loss or power loss.
 
-From the repository root, first run the [SDV source checks](../../../../../modules/sdv-hivedb/README.md#reproduce-the-source-checks) to obtain the full provider installation. On the selected CPU profile use the exact Go version in `tools/qxctl/go.mod` and the same work directory.
+From the repository root, first run the [SDV source checks](../../../../../modules/sdv-hivedb/README.md#reproduce-the-source-checks) to obtain the full provider installation. On the selected CPU profile use the exact Go version in `tools/qxctl/go.mod` and the same work directory for the input packages. Choose an output directory under your home with a trusted parent chain. qxctl verifies each path component and rejects group-writable and world-writable directories, including shared temporary roots.
 
 ```sh
 sh .github/scripts/prepare-mvp-dependencies.sh "$work/ext"
-bash modules/sdv-hivedb/tests/qualify-sbv.sh "$work/proof/full" "$work/ext/prefix" "$work/sbv"
+private=$(mktemp -d "$HOME/sbv.XXXXXX")
+bash modules/sdv-hivedb/tests/qualify-sbv.sh "$work/proof/full" "$work/ext/prefix" "$private/run"
 ```
 
-The script compares every native test name with the SBV release inventory and requires all 55 to execute. It installs SBV, builds the bridge and runs the [installed process checks](../../../../../tests/sbv-launch-boundary/). Inspect `$work/sbv/process/evidence.json`. Require a passing status, `sdv_bridge.read_route` equal to `standby`, matching source digests and distinct historical and expanded cuts. The installed qxctl and SOV processes exercise signal selection, census reuse, typed export and recovery. The two-signal limit deliberately returns a partial census. Remote authority, venue fills and restart of indeterminate work require separate qualification.
+The script compares every native test name with the SBV release inventory and requires all 55 to execute. It installs SBV, builds the bridge and runs the [installed process checks](../../../../../tests/sbv-launch-boundary/). Inspect `$private/run/process/evidence.json`. Require a passing status, `sdv_bridge.read_route` equal to `standby`, matching source digests and distinct historical and expanded cuts. The installed qxctl and SOV processes exercise signal selection, census reuse, typed export and recovery. The two-signal limit deliberately returns a partial census. Remote authority, venue fills and restart of indeterminate work require separate qualification.

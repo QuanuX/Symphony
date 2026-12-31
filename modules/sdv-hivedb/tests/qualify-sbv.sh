@@ -14,8 +14,23 @@ fi
 hive=$1
 deps=$2
 work=$3
+# Match qxctl's existing result-export trust boundary before any build.
+# Resolve aliases once and pass only the canonical path to the installed tools.
+work=$(node - "$work" <<'JS'
+const fs = require('node:fs'), path = require('node:path')
+const requested = path.resolve(process.argv[2])
+const parent = fs.realpathSync(path.dirname(requested))
+for (let dir = parent; ; dir = path.dirname(dir)) {
+  const info = fs.lstatSync(dir)
+  if (!info.isDirectory() || ![0,process.geteuid()].includes(info.uid) || (info.mode & 0o022))
+    throw Error('SBV export requires a trusted directory chain. Select a private work location under your home directory.')
+  if (dir === path.dirname(dir)) break
+}
+console.log(path.join(parent, path.basename(requested)))
+JS
+)
+case "$work/" in "$root"/*) echo "work must be outside the checkout" >&2; exit 2 ;; esac
 mkdir "$work"
-case "$(cd "$work" && pwd -P)/" in "$root"/*) echo "work must be outside the checkout" >&2; exit 2 ;; esac
 prefix=$work/prefix
 build() {
   local name=$1 source=$2
@@ -27,7 +42,10 @@ build() {
 }
 build foundation libraries/knowledge-vector-engine-cpp -DBUILD_TESTING=OFF -DSYMPHONY_KVE_BUILD_TESTING=OFF
 cmake --install "$work/foundation"
-build native modules/sbv-engine -DBUILD_TESTING=ON "-DCMAKE_PREFIX_PATH=$deps"
+# Match the installed-dependency driver so the native executable can still
+# resolve its selected shared libraries after the install step.
+build native modules/sbv-engine -DBUILD_TESTING=ON -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON \
+  "-DCMAKE_PREFIX_PATH=$deps"
 cmake --install "$work/native"
 ctest --test-dir "$work/native" --show-only=json-v1 > "$work/discovered.json"
 jq -er '.native_suites[] | select(.path=="modules/sbv-engine") | .ctests[]' \
