@@ -17602,3 +17602,76 @@ This PR authorizes none of the following:
   - `knowledge/sdv/ADMISSION.md`
 - non_authorizations:
   - `No deployment, replica promotion, exchange order, registry submission, replacement of frozen artifacts or change to main.`
+
+- record_id: `SCLV-CHG-20261231-sdv-sbv-execution`
+- record_version: `3`
+- title: `Verify SDV standby reads and installed SBV execution`
+- status: `canonical`
+- date: `2026-12-31`
+- change_started_at: `2026-12-31T18:19:31Z`
+- change_completed_at: `2026-12-31T19:03:42Z`
+- recorded_at: `2026-12-31T19:03:43Z`
+- recording_disposition: `post_merge`
+- recovery_reason: `not_applicable`
+- change_type: `implementation_change`
+- change_request_state: `not_applicable`
+- change_request_provider: `not_applicable`
+- change_request_id: `not_applicable`
+- change_request_reference: `not_applicable`
+- change_request_absence_reason: `Direct authorization for a source branch independent of main. No pull request or default-branch merge.`
+- revision_scheme: `git-sha1`
+- revision_value: `131dec50d8360fc9d72b8233c42319338d658442`
+- tree_digest: `sha256:cc6cc6d13755952a3fe55e37da9959c1299167e92112ecaf48a7b7ea0be02e46`
+- ratification_subject: `Duncan (Architect)`
+- ratification_permission: `authorize_sbv_qualification_on_sdv`
+- ratification_method: `explicit-user-instruction`
+- ratification_evidence_reference: `../SDV/sbv-work/RATIFICATION.json`
+- ratification_evidence_digest: `sha256:596f0f75a7f5274c2516c40067e340905f074120969d571f9b68cd1b04e0e1e9`
+- affected_surfaces:
+  - `.github/workflows/sdv.yml`
+  - `cmake/mvp-dependencies.json`
+  - `cmake/mvp-release-identities.json`
+  - `knowledge/sdv/ADMISSION.md`
+  - `libraries/sdv-cpp/README.md`
+  - `libraries/sdv-cpp/SPEC.md`
+  - `libraries/sdv-cpp/replay/tests/launch/CMakeLists.txt`
+  - `libraries/sdv-cpp/replay/tests/launch/README.md`
+  - `libraries/sdv-cpp/replay/tests/launch/bridge.cpp`
+  - `libraries/sdv-cpp/sdk/README.md`
+  - `libraries/sdv-cpp/sdk/include/sdv/hivedb.hpp`
+  - `libraries/sdv-cpp/sdk/tests/records.cpp`
+  - `modules/sdv-hivedb/README.md`
+  - `modules/sdv-hivedb/tests/qualify-sbv.sh`
+  - `tests/release-qualification/manifest.json`
+  - `tests/release-qualification/verify.cmake`
+  - `tests/sbv-launch-boundary/README.md`
+  - `tests/sbv-launch-boundary/main.go`
+  - `tests/sbv-launch-boundary/main_test.go`
+  - `tests/sbv-launch-boundary/run.sh`
+- skvi_references:
+  - `knowledge/sdv/SPEC.md`
+  - `knowledge/sdv/ADMISSION.md`
+  - `libraries/sdv-cpp/SPEC.md`
+  - `modules/sdv-hivedb/SPEC.md`
+  - `tools/qxctl/MANIFEST.md`
+- change_summary: |
+    Qualify a verified historical HiveDB input through the installed backtest workflow. Check the complete native SBV suite, census, typed export, failure handling and the source-only SDV campaign.
+- relationship_changes: |
+    The optional SDV read pair can select a standby under a second policy at the same receipt. The SBV process harness admits the exact recovered input and retains the decision-time arrival boundary.
+- doctrine_changes: |
+    Provider selection stays with the host. The read pair cannot promote a writer. Existing result-export trust checks and ambiguous job semantics are preserved.
+- compatibility_consequences: |
+    The original two-argument process harness and native HiveDB capture are unchanged. The extended qualification supplies a bridge and its digest and uses a protected result path.
+- publication_consequences: |
+    The SDV source branch carries the extended checks. No tag, binary release, registry submission or production deployment is included.
+- projection_consequences: |
+    Account for both source-only SDV roots without expanding the set of installable MVP receipts. Bind the staging project to its separate source campaign.
+- notes: |
+    Covers the SDV changes after the independent SOV security refresh. This entry records source work. Per-platform acceptance is established by separate run evidence.
+- evidence:
+  - `modules/sdv-hivedb/tests/qualify-sbv.sh`
+  - `libraries/sdv-cpp/replay/tests/launch/bridge.cpp`
+  - `libraries/sdv-cpp/sdk/tests/records.cpp`
+  - `tests/sbv-launch-boundary/main.go`
+- non_authorizations:
+  - `No SBV or SDV merge into main, writer promotion, live execution or release promotion.`
