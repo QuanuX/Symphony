@@ -4257,7 +4257,7 @@
         },
         {
           "module": "golang.org/x/text",
-          "version": "v0.28.0",
+          "version": "v0.39.0",
           "indirect": true,
           "internal": false,
           "evidence": "tools/qxctl/go.mod:27"
@@ -4615,24 +4615,24 @@
         },
         {
           "Path": "golang.org/x/mod",
-          "Version": "v0.26.0",
+          "Version": "v0.37.0",
           "Indirect": true,
           "Origin": {
             "VCS": "git",
             "URL": "https://go.googlesource.com/mod",
-            "Hash": "ea04085b103002db3b0d02d6ebbd97a0ffa29202",
-            "Ref": "refs/tags/v0.26.0"
+            "Hash": "deb1dfcdb7c7fd98fb5afddc3e95dd36d5880874",
+            "Ref": "refs/tags/v0.37.0"
           }
         },
         {
           "Path": "golang.org/x/sync",
-          "Version": "v0.16.0",
+          "Version": "v0.21.0",
           "Indirect": true,
           "Origin": {
             "VCS": "git",
             "URL": "https://go.googlesource.com/sync",
-            "Hash": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
-            "Ref": "refs/tags/v0.16.0"
+            "Hash": "5071ed6a9f1617117556b66384f765c934de3698",
+            "Ref": "refs/tags/v0.21.0"
           }
         },
         {
@@ -4650,27 +4650,27 @@
         },
         {
           "Path": "golang.org/x/text",
-          "Version": "v0.28.0",
+          "Version": "v0.39.0",
           "Indirect": true,
-          "GoVersion": "1.23.0",
-          "Sum": "h1:rhazDwis8INMIwQ4tpjLDzUhx6RlXqZNPEM0huQojng=",
-          "GoModSum": "h1:U8nCwOR8jO/marOQ0QbDiOngZVEBB7MAiitBuMjXiNU=",
+          "GoVersion": "1.25.0",
+          "Sum": "h1:UbZz4pLOvn600D6Oh6GGEI6VAmndrEBLv8/6BEXzyus=",
+          "GoModSum": "h1:3UwRclnC2g0TU9x8PZiyfOajCd1zaUNHF9cvqcQZ+ZM=",
           "Origin": {
             "VCS": "git",
             "URL": "https://go.googlesource.com/text",
-            "Hash": "425d715b4a85c7698cedf621412bb53794cbda53",
-            "Ref": "refs/tags/v0.28.0"
+            "Hash": "b326f3d3c814ab79b3c516f4ac03c2314d8df65f",
+            "Ref": "refs/tags/v0.39.0"
           }
         },
         {
           "Path": "golang.org/x/tools",
-          "Version": "v0.35.0",
+          "Version": "v0.47.0",
           "Indirect": true,
           "Origin": {
             "VCS": "git",
             "URL": "https://go.googlesource.com/tools",
-            "Hash": "50ec2f15fda46d8960c1d871856265127b4dcce5",
-            "Ref": "refs/tags/v0.35.0"
+            "Hash": "fbf9f2e2c8124fbe1877f5ed2857111038d9fe12",
+            "Ref": "refs/tags/v0.47.0"
           }
         },
         {
@@ -4923,22 +4923,22 @@
         },
         {
           "module": "golang.org/x/mod",
-          "version": "v0.26.0",
+          "version": "v0.37.0",
           "origin": {
             "VCS": "git",
             "URL": "https://go.googlesource.com/mod",
-            "Hash": "ea04085b103002db3b0d02d6ebbd97a0ffa29202",
-            "Ref": "refs/tags/v0.26.0"
+            "Hash": "deb1dfcdb7c7fd98fb5afddc3e95dd36d5880874",
+            "Ref": "refs/tags/v0.37.0"
           }
         },
         {
           "module": "golang.org/x/sync",
-          "version": "v0.16.0",
+          "version": "v0.21.0",
           "origin": {
             "VCS": "git",
             "URL": "https://go.googlesource.com/sync",
-            "Hash": "7fad2c9213e0821bd78435a9c106806f2fc383f1",
-            "Ref": "refs/tags/v0.16.0"
+            "Hash": "5071ed6a9f1617117556b66384f765c934de3698",
+            "Ref": "refs/tags/v0.21.0"
           }
         },
         {
@@ -4953,22 +4953,22 @@
         },
         {
           "module": "golang.org/x/text",
-          "version": "v0.28.0",
+          "version": "v0.39.0",
           "origin": {
             "VCS": "git",
             "URL": "https://go.googlesource.com/text",
-            "Hash": "425d715b4a85c7698cedf621412bb53794cbda53",
-            "Ref": "refs/tags/v0.28.0"
+            "Hash": "b326f3d3c814ab79b3c516f4ac03c2314d8df65f",
+            "Ref": "refs/tags/v0.39.0"
           }
         },
         {
           "module": "golang.org/x/tools",
-          "version": "v0.35.0",
+          "version": "v0.47.0",
           "origin": {
             "VCS": "git",
             "URL": "https://go.googlesource.com/tools",
-            "Hash": "50ec2f15fda46d8960c1d871856265127b4dcce5",
-            "Ref": "refs/tags/v0.35.0"
+            "Hash": "fbf9f2e2c8124fbe1877f5ed2857111038d9fe12",
+            "Ref": "refs/tags/v0.47.0"
           }
         }
       ],
@@ -23169,11 +23169,11 @@
     },
     {
       "path": "tools/qxctl/go.mod",
-      "sha256": "4db420c0b03d8bbe6bb0f41b54a9e0b6cac525228bc3d172936ae9430c3c3b5b"
+      "sha256": "44326e1168d55fc99f43d89671e5ed6ab296da022031001bb39592c22842a81b"
     },
     {
       "path": "tools/qxctl/go.sum",
-      "sha256": "704dceb1987747f181494efb8aa4a861e7326f9d0eae54c95d9538be717dd31f"
+      "sha256": "a1cc554dd410c1f0e898c5a79ec5e9d863b5460d13d30477bf4243befd874f82"
     },
     {
       "path": "tools/qxctl/internal/commandregistry/registry.go",
