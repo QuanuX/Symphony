@@ -1,0 +1,12 @@
+{
+  "name": "cf",
+  "private": true,
+  "dependencies": {
+    "cf": "1.0.0-beta.28"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "8.23.4"
+    }
+  }
+}

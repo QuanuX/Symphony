@@ -1,6 +1,13 @@
 {
   "protocol": "symphony.sov.cloudflare-c0-manifest.v1",
   "recorded_at": "2026-11-07",
+  "security_update": {
+    "recorded_at": "2026-12-31",
+    "advisory": "GHSA-37g9-w4hg-h9qr",
+    "override": "miniflare > ws@8.23.4",
+    "package_sha256": "54ae6d4579a1161db72cda24fc37a2f3eb5483d6ab2bb64b88e3f475c91c5a72",
+    "npm": "11.20.0"
+  },
   "source_baseline": "3d32f149ef554dd4695edf3dc3fd326d05f29324",
   "source_refreshed_main": "3d32f149ef554dd4695edf3dc3fd326d05f29324",
   "branch": "codex/cloudflare-native-c0-i1",
@@ -10,7 +17,7 @@
     "integrity": "sha512-sMt4G50Mvz0+wvp6ScckPmmJSrEtfN3BeYJbtJ9yN5wAgECgFUGy0twoup1KySG9Md4Ow4ifSkllPLBFQV9ePw==",
     "license": "MIT OR Apache-2.0",
     "install_scripts": false,
-    "lock_digest": "sha256:07aefa1e36bd78c04a1e1315a4ba866109300c056b60ac4ef74458fbdcf9d7df"
+    "lock_digest": "sha256:894802064083a7178a8340dc2a6d4fb99ad68e7b0581a943e75b1b759e51b1c1"
   },
   "node": {
     "version": "26.12.0",
@@ -58,7 +65,7 @@
       "linux-arm64"
     ]
   },
-  "toolchain_bundle_digest": "sha256:02dd198aa1fc6a3e8e7a8ec1b6a26ef75b4f47619428085aed6306060d4dc813",
+  "toolchain_bundle_digest": "sha256:d971b941e715660e79757033793338247d5843ff4efe0ccf69e615fa4836dc23",
   "unresolved_live_inputs": [
     "isolated Cloudflare account and zone",
     "exact permissions and entitlements",

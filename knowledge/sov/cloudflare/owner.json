@@ -29983,7 +29983,7 @@
     }
   ],
   "qualified_offline_toolchains": [
-    "sha256:02dd198aa1fc6a3e8e7a8ec1b6a26ef75b4f47619428085aed6306060d4dc813"
+    "sha256:d971b941e715660e79757033793338247d5843ff4efe0ccf69e615fa4836dc23"
   ],
   "resource_profiles": [
     {
@@ -31572,7 +31572,7 @@
     }
   ],
   "qualified_resource_toolchains": [
-    "sha256:02dd198aa1fc6a3e8e7a8ec1b6a26ef75b4f47619428085aed6306060d4dc813"
+    "sha256:d971b941e715660e79757033793338247d5843ff4efe0ccf69e615fa4836dc23"
   ],
   "connector_state_schema": {
     "type": "object",

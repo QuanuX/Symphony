@@ -289,6 +289,7 @@ bool is_authorized_canonical_json(const std::string& relative_path) {
         "knowledge/sov/cloudflare/c0/dependency-licenses.json",
         "knowledge/sov/cloudflare/c0/manifest.json",
         "knowledge/sov/cloudflare/c0/package-lock.json",
+        "knowledge/sov/cloudflare/c0/package.json",
         "knowledge/sov/cloudflare/c0/retry-auth-delegation.json",
         "knowledge/sov/cloudflare/owner.json",
         "knowledge/sov/cloudflare/access-sessions.json",

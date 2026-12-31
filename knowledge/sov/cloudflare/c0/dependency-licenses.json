@@ -492,7 +492,7 @@
   {
     "path": "node_modules/ws/package.json",
     "name": "ws",
-    "version": "8.21.0",
+    "version": "8.23.4",
     "license": "MIT",
     "scripts": {
       "test": "nyc --reporter=lcov --reporter=text mocha --throw-deprecation test/*.test.js",

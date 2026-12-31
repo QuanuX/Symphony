@@ -26044,6 +26044,19 @@ automatic nested fitting and cross-run holdout history remain unimplemented.
 - notes: Presence is not proof of a passing test or live provider authority.
 - status: canonical
 
+### Cloudflare C0/I1 package.json
+- path: `knowledge/sov/cloudflare/c0/package.json`
+- title: Cloudflare native local foundation package.json
+- surface_type: implementation or conformance source
+- truth_role: Exact source definition or explicitly scoped dated evidence
+- owner: SOV Cloudflare maintainers
+- scope: Local toolchain lifecycle, offline discovery and context proposals.
+- relationships: governed_by -> `knowledge/sov/cloudflare/MANIFEST.md`
+- consumers: Native consumers, qxctl and maintainers
+- deferred_projections: Provider credentials, resource operations, profiles and live transport qualification
+- notes: Presence is not proof of a passing test or live provider authority.
+- status: canonical
+
 ### Cloudflare C0/I1 package-lock.json
 - path: `knowledge/sov/cloudflare/c0/package-lock.json`
 - title: Cloudflare native local foundation package-lock.json
