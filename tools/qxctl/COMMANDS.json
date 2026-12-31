@@ -12934,6 +12934,426 @@
       "json_output": true
     },
     {
+      "command_id": "qxcmd:symphony:sdv.hive.as-of",
+      "status": "experimental",
+      "introduced_in": "0.1.0-dev",
+      "deprecated_in": null,
+      "replacement_ids": [],
+      "grammar": "qxctl sdv hive as-of [--exchange-ns VALUE] [--json] [--known-through VALUE] [--manifest-sha256 VALUE] [--max-age-ns VALUE] [--provider VALUE] [--provider-sha256 VALUE] [--reader-sha256 VALUE] [--reference VALUE] [--store-fd VALUE]",
+      "aliases": [],
+      "visibility": "public",
+      "feature_bindings": [
+        {
+          "feature_id": "ssfv:symphony:sdv-hivedb",
+          "interaction": "query"
+        }
+      ],
+      "infrastructure_purpose": null,
+      "backend_operation_ids": [
+        "engop:symphony:sdv-hivedb.snapshot.as-of"
+      ],
+      "mutability": "read_only",
+      "authority_mode": "none",
+      "target_scope": "local",
+      "input_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "output_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "result_validation_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "recovery_command_id": null,
+      "noninteractive": true,
+      "json_output": true
+    },
+    {
+      "command_id": "qxcmd:symphony:sdv.hive.capabilities",
+      "status": "experimental",
+      "introduced_in": "0.1.0-dev",
+      "deprecated_in": null,
+      "replacement_ids": [],
+      "grammar": "qxctl sdv hive capabilities [--json] [--manifest-sha256 VALUE] [--provider VALUE] [--provider-sha256 VALUE] [--reference VALUE] [--store-fd VALUE]",
+      "aliases": [],
+      "visibility": "public",
+      "feature_bindings": [
+        {
+          "feature_id": "ssfv:symphony:sdv-hivedb",
+          "interaction": "inspect"
+        }
+      ],
+      "infrastructure_purpose": null,
+      "backend_operation_ids": [
+        "engop:symphony:sdv-hivedb.query.capabilities"
+      ],
+      "mutability": "read_only",
+      "authority_mode": "none",
+      "target_scope": "local",
+      "input_protocols": [
+        "hivedb.query.v1"
+      ],
+      "output_protocols": [
+        "hivedb.query.v1"
+      ],
+      "result_validation_protocols": [
+        "hivedb.query.v1"
+      ],
+      "recovery_command_id": null,
+      "noninteractive": true,
+      "json_output": true
+    },
+    {
+      "command_id": "qxcmd:symphony:sdv.hive.follow",
+      "status": "experimental",
+      "introduced_in": "0.1.0-dev",
+      "deprecated_in": null,
+      "replacement_ids": [],
+      "grammar": "qxctl sdv hive follow [--json] [--manifest-fd VALUE] [--manifest-sha256 VALUE] [--provider VALUE] [--provider-sha256 VALUE] [--reader-sha256 VALUE] [--reference VALUE] [--store-fd VALUE] [--updates-fd VALUE]",
+      "aliases": [],
+      "visibility": "public",
+      "feature_bindings": [
+        {
+          "feature_id": "ssfv:symphony:sdv-hivedb",
+          "interaction": "query"
+        }
+      ],
+      "infrastructure_purpose": null,
+      "backend_operation_ids": [
+        "engop:symphony:sdv-hivedb.snapshot.follow"
+      ],
+      "mutability": "read_only",
+      "authority_mode": "none",
+      "target_scope": "local",
+      "input_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "output_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "result_validation_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "recovery_command_id": null,
+      "noninteractive": true,
+      "json_output": true
+    },
+    {
+      "command_id": "qxcmd:symphony:sdv.hive.inspect",
+      "status": "experimental",
+      "introduced_in": "0.1.0-dev",
+      "deprecated_in": null,
+      "replacement_ids": [],
+      "grammar": "qxctl sdv hive inspect [--json] [--manifest-sha256 VALUE] [--provider VALUE] [--provider-sha256 VALUE] [--reader-sha256 VALUE] [--reference VALUE] [--store-fd VALUE]",
+      "aliases": [],
+      "visibility": "public",
+      "feature_bindings": [
+        {
+          "feature_id": "ssfv:symphony:sdv-hivedb",
+          "interaction": "inspect"
+        }
+      ],
+      "infrastructure_purpose": null,
+      "backend_operation_ids": [
+        "engop:symphony:sdv-hivedb.snapshot.inspect"
+      ],
+      "mutability": "read_only",
+      "authority_mode": "none",
+      "target_scope": "local",
+      "input_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "output_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "result_validation_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "recovery_command_id": null,
+      "noninteractive": true,
+      "json_output": true
+    },
+    {
+      "command_id": "qxcmd:symphony:sdv.hive.lake-scan",
+      "status": "experimental",
+      "introduced_in": "0.1.0-dev",
+      "deprecated_in": null,
+      "replacement_ids": [],
+      "grammar": "qxctl sdv hive lake-scan [--first VALUE] [--json] [--last VALUE] [--manifest-sha256 VALUE] [--provider VALUE] [--provider-sha256 VALUE] [--reference VALUE] [--store-fd VALUE]",
+      "aliases": [],
+      "visibility": "public",
+      "feature_bindings": [
+        {
+          "feature_id": "ssfv:symphony:sdv-hivedb",
+          "interaction": "query"
+        }
+      ],
+      "infrastructure_purpose": null,
+      "backend_operation_ids": [
+        "engop:symphony:sdv-hivedb.query.lake-scan"
+      ],
+      "mutability": "read_only",
+      "authority_mode": "none",
+      "target_scope": "local",
+      "input_protocols": [
+        "hivedb.query.v1"
+      ],
+      "output_protocols": [
+        "hivedb.query.v1"
+      ],
+      "result_validation_protocols": [
+        "hivedb.query.v1"
+      ],
+      "recovery_command_id": null,
+      "noninteractive": true,
+      "json_output": true
+    },
+    {
+      "command_id": "qxcmd:symphony:sdv.hive.plugins",
+      "status": "experimental",
+      "introduced_in": "0.1.0-dev",
+      "deprecated_in": null,
+      "replacement_ids": [],
+      "grammar": "qxctl sdv hive plugins [--json] [--manifest-sha256 VALUE] [--provider VALUE] [--provider-sha256 VALUE] [--reference VALUE] [--store-fd VALUE]",
+      "aliases": [],
+      "visibility": "public",
+      "feature_bindings": [
+        {
+          "feature_id": "ssfv:symphony:sdv-hivedb",
+          "interaction": "inspect"
+        }
+      ],
+      "infrastructure_purpose": null,
+      "backend_operation_ids": [
+        "engop:symphony:sdv-hivedb.query.plugins"
+      ],
+      "mutability": "read_only",
+      "authority_mode": "none",
+      "target_scope": "local",
+      "input_protocols": [
+        "hivedb.query.v1"
+      ],
+      "output_protocols": [
+        "hivedb.query.v1"
+      ],
+      "result_validation_protocols": [
+        "hivedb.query.v1"
+      ],
+      "recovery_command_id": null,
+      "noninteractive": true,
+      "json_output": true
+    },
+    {
+      "command_id": "qxcmd:symphony:sdv.hive.receipt",
+      "status": "experimental",
+      "introduced_in": "0.1.0-dev",
+      "deprecated_in": null,
+      "replacement_ids": [],
+      "grammar": "qxctl sdv hive receipt [--json] [--manifest-sha256 VALUE] [--provider VALUE] [--provider-sha256 VALUE] [--reader-sha256 VALUE] [--reference VALUE] [--request-id VALUE] [--store-fd VALUE]",
+      "aliases": [],
+      "visibility": "public",
+      "feature_bindings": [
+        {
+          "feature_id": "ssfv:symphony:sdv-hivedb",
+          "interaction": "query"
+        }
+      ],
+      "infrastructure_purpose": null,
+      "backend_operation_ids": [
+        "engop:symphony:sdv-hivedb.snapshot.receipt"
+      ],
+      "mutability": "read_only",
+      "authority_mode": "none",
+      "target_scope": "local",
+      "input_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "output_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "result_validation_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "recovery_command_id": null,
+      "noninteractive": true,
+      "json_output": true
+    },
+    {
+      "command_id": "qxcmd:symphony:sdv.hive.record",
+      "status": "experimental",
+      "introduced_in": "0.1.0-dev",
+      "deprecated_in": null,
+      "replacement_ids": [],
+      "grammar": "qxctl sdv hive record [--json] [--manifest-sha256 VALUE] [--position VALUE] [--provider VALUE] [--provider-sha256 VALUE] [--reference VALUE] [--sequence VALUE] [--store-fd VALUE]",
+      "aliases": [],
+      "visibility": "public",
+      "feature_bindings": [
+        {
+          "feature_id": "ssfv:symphony:sdv-hivedb",
+          "interaction": "query"
+        }
+      ],
+      "infrastructure_purpose": null,
+      "backend_operation_ids": [
+        "engop:symphony:sdv-hivedb.query.record"
+      ],
+      "mutability": "read_only",
+      "authority_mode": "none",
+      "target_scope": "local",
+      "input_protocols": [
+        "hivedb.query.v1"
+      ],
+      "output_protocols": [
+        "hivedb.query.v1"
+      ],
+      "result_validation_protocols": [
+        "hivedb.query.v1"
+      ],
+      "recovery_command_id": null,
+      "noninteractive": true,
+      "json_output": true
+    },
+    {
+      "command_id": "qxcmd:symphony:sdv.hive.scan",
+      "status": "experimental",
+      "introduced_in": "0.1.0-dev",
+      "deprecated_in": null,
+      "replacement_ids": [],
+      "grammar": "qxctl sdv hive scan [--after VALUE] [--first VALUE] [--json] [--known-through VALUE] [--manifest-sha256 VALUE] [--provider VALUE] [--provider-sha256 VALUE] [--reader-sha256 VALUE] [--reference VALUE] [--store-fd VALUE]",
+      "aliases": [],
+      "visibility": "public",
+      "feature_bindings": [
+        {
+          "feature_id": "ssfv:symphony:sdv-hivedb",
+          "interaction": "query"
+        }
+      ],
+      "infrastructure_purpose": null,
+      "backend_operation_ids": [
+        "engop:symphony:sdv-hivedb.snapshot.scan"
+      ],
+      "mutability": "read_only",
+      "authority_mode": "none",
+      "target_scope": "local",
+      "input_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "output_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "result_validation_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "recovery_command_id": null,
+      "noninteractive": true,
+      "json_output": true
+    },
+    {
+      "command_id": "qxcmd:symphony:sdv.hive.session",
+      "status": "experimental",
+      "introduced_in": "0.1.0-dev",
+      "deprecated_in": null,
+      "replacement_ids": [],
+      "grammar": "qxctl sdv hive session [--json] [--manifest-fd VALUE] [--manifest-sha256 VALUE] [--provider VALUE] [--provider-sha256 VALUE] [--reader-sha256 VALUE] [--reference VALUE] [--store-fd VALUE]",
+      "aliases": [],
+      "visibility": "public",
+      "feature_bindings": [
+        {
+          "feature_id": "ssfv:symphony:sdv-hivedb",
+          "interaction": "query"
+        }
+      ],
+      "infrastructure_purpose": null,
+      "backend_operation_ids": [
+        "engop:symphony:sdv-hivedb.snapshot.session"
+      ],
+      "mutability": "read_only",
+      "authority_mode": "none",
+      "target_scope": "local",
+      "input_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "output_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "result_validation_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "recovery_command_id": null,
+      "noninteractive": true,
+      "json_output": true
+    },
+    {
+      "command_id": "qxcmd:symphony:sdv.hive.vector-search",
+      "status": "experimental",
+      "introduced_in": "0.1.0-dev",
+      "deprecated_in": null,
+      "replacement_ids": [],
+      "grammar": "qxctl sdv hive vector-search [--exchange-ns VALUE] [--json] [--known-through VALUE] [--limit VALUE] [--manifest-sha256 VALUE] [--metric VALUE] [--point VALUE] [--provider VALUE] [--provider-sha256 VALUE] [--reference VALUE] [--store-fd VALUE]",
+      "aliases": [],
+      "visibility": "public",
+      "feature_bindings": [
+        {
+          "feature_id": "ssfv:symphony:sdv-hivedb",
+          "interaction": "query"
+        }
+      ],
+      "infrastructure_purpose": null,
+      "backend_operation_ids": [
+        "engop:symphony:sdv-hivedb.query.vector-search"
+      ],
+      "mutability": "read_only",
+      "authority_mode": "none",
+      "target_scope": "local",
+      "input_protocols": [
+        "hivedb.query.v1"
+      ],
+      "output_protocols": [
+        "hivedb.query.v1"
+      ],
+      "result_validation_protocols": [
+        "hivedb.query.v1"
+      ],
+      "recovery_command_id": null,
+      "noninteractive": true,
+      "json_output": true
+    },
+    {
+      "command_id": "qxcmd:symphony:sdv.hive.verify",
+      "status": "experimental",
+      "introduced_in": "0.1.0-dev",
+      "deprecated_in": null,
+      "replacement_ids": [],
+      "grammar": "qxctl sdv hive verify [--json] [--manifest-sha256 VALUE] [--provider VALUE] [--provider-sha256 VALUE] [--reader-sha256 VALUE] [--reference VALUE] [--store-fd VALUE]",
+      "aliases": [],
+      "visibility": "public",
+      "feature_bindings": [
+        {
+          "feature_id": "ssfv:symphony:sdv-hivedb",
+          "interaction": "validate"
+        }
+      ],
+      "infrastructure_purpose": null,
+      "backend_operation_ids": [
+        "engop:symphony:sdv-hivedb.snapshot.verify"
+      ],
+      "mutability": "read_only",
+      "authority_mode": "none",
+      "target_scope": "local",
+      "input_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "output_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "result_validation_protocols": [
+        "sdv.hivedb.snapshot.v1"
+      ],
+      "recovery_command_id": null,
+      "noninteractive": true,
+      "json_output": true
+    },
+    {
       "command_id": "qxcmd:symphony:sev.case-open",
       "status": "experimental",
       "introduced_in": "0.1.0-dev",
@@ -24028,5 +24448,5 @@
       "json_output": true
     }
   ],
-  "registry_digest": "sha256:941e55e70ab9e66a3cc53da31d0e114101f609ceb0a908e1c153ce116af4bb8d"
+  "registry_digest": "sha256:41e7fdde654e400d6c62fc2cc60b89d3bcad377e0e45452b31736665104db0ea"
 }

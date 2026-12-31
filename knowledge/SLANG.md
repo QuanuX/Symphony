@@ -281,6 +281,15 @@ A term is admitted only after its semantic owner exists. A name used in discussi
 - counterexample: `SNV provisions hardware or issues a user's Node name.`
 - notes: The preferred abbreviation is `SNV`; SNIV, SNRV, SCIV, and SCNV retain their subordinate ownership.
 
+### Symphony Data Vector
+
+- term: `Symphony Data Vector`
+- meaning: The owner of provider contracts and reproducible data views for Symphony applications.
+- owner_contract: `knowledge/sdv/INTENT.md`
+- example: `SDV can replay two datasets at the arrival positions known to a strategy.`
+- counterexample: `A receipt by itself proves every market event reached a strategy.`
+- notes: The preferred abbreviation is `SDV`. SQDV retains research delivery. SHV retains hardware knowledge.
+
 ### Symphony Hardware Vector
 
 - term: `Symphony Hardware Vector`

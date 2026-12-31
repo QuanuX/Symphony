@@ -1,0 +1,10 @@
+{
+  "name": "@quanux/hivedb-graphql",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": "./index.js",
+  "engines": { "node": ">=20" },
+  "dependencies": { "graphql": "16.15.0" }
+}

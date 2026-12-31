@@ -1,0 +1,12 @@
+protocol=sdv.hivedb.snapshot/1
+reference=ticks
+role=hivedb.d02.ticks
+stream=7
+epoch=1
+file_id=42
+generation=2
+bytes=147456
+rows=5
+image_sha256=986db9bd28450d9c867bb8a868fa07a2cacd467d5e7feb718d815e8f62db6e6c
+root_blake3=ac518b1a9e19de20fb3f4d0c957bb53068b677c4eec594c0f17fcfb14b5c60ca
+logical_blake3=08762e4c3592dc75db5114d5d5342398b4c5f26b3b1f88be9b756404dc17356f

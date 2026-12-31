@@ -264,7 +264,7 @@ func newRootCommand() (*cobra.Command, error) {
 	stav := newSTAVCommand()
 	root.AddCommand(
 		ssiag, stav, newKnowledgeCommand(), newSKVICommand(), newSCLVCommand(),
-		newSACVCommand(), newSODVCommand(), newSAVCommand(), newSEVCommand(), newSSFVCommand(), newMaestroCommand(), newSCVCommand(), newSHVCommand(), newSQVCommand(), newSNVCommand(), newSBVCommand(), newSOVCommand(),
+		newSACVCommand(), newSODVCommand(), newSAVCommand(), newSEVCommand(), newSSFVCommand(), newMaestroCommand(), newSCVCommand(), newSHVCommand(), newSQVCommand(), newSDVCommand(), newSNVCommand(), newSBVCommand(), newSOVCommand(),
 		newValidateCommand(),
 	)
 	if err := commandregistry.Validate(root); err != nil {
@@ -1530,7 +1530,7 @@ func exactOneUsageArg(_ *cobra.Command, args []string) error {
 
 func knownTopLevel(value string) bool {
 	switch value {
-	case "--help", "--version", "version", "doctor", "contracts", "commands", "inventory", "status", "modules", "module", "ssiag", "stav", "knowledge", "skvi", "sclv", "sacv", "sodv", "sav", "sev", "ssfv", "maestro", "validate", "scv", "shv", "sqv", "snv", "sbv", "sov":
+	case "--help", "--version", "version", "doctor", "contracts", "commands", "inventory", "status", "modules", "module", "ssiag", "stav", "knowledge", "skvi", "sclv", "sacv", "sodv", "sav", "sev", "ssfv", "maestro", "validate", "scv", "shv", "sqv", "sdv", "snv", "sbv", "sov":
 		return true
 	default:
 		return false

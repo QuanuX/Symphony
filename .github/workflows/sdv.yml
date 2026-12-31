@@ -1,0 +1,59 @@
+# Copyright (c) 2026 QuanuX
+# SPDX-License-Identifier: AGPL-3.0-only
+name: SDV public beta
+on:
+  push:
+    branches: [sdv]
+permissions:
+  contents: read
+concurrency:
+  group: symphony-sdv-qualification
+  cancel-in-progress: false
+jobs:
+  evidence:
+    if: github.repository == 'QuanuX/Symphony' && github.ref == 'refs/heads/sdv'
+    name: Verified reads and replay on ${{ matrix.arch }}
+    timeout-minutes: 35
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, arch: x86_64}
+          - {runner: ubuntu-24.04-arm, arch: aarch64}
+    runs-on: ${{ matrix.runner }}
+    env:
+      CC: clang-18
+      CXX: clang++-18
+      GOMAXPROCS: '2'
+      CTEST_PARALLEL_LEVEL: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.26.5'
+          cache: false
+      - name: Select a clean public HiveDB revision and build dependencies
+        env:
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = "$EXPECTED_ARCH"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node -e 'if (+process.versions.node.split(".")[0] < 20) process.exit(1)'
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get install -y --no-install-recommends clang-18 ninja-build libssl-dev nlohmann-json3-dev jq libdigest-sha-perl
+          git init -q "$RUNNER_TEMP/core"
+          git -C "$RUNNER_TEMP/core" fetch -q --depth=1 --no-tags https://github.com/QuanuX/HiveDB.git 66db72650dbe1782bf58026189e5ab5529540763
+          git -C "$RUNNER_TEMP/core" checkout --detach FETCH_HEAD
+      - name: Check SDV with synthetic fixtures
+        run: bash modules/sdv-hivedb/tests/verify.sh "$RUNNER_TEMP/core" "$RUNNER_TEMP/proof"
+      - name: Check source admission and generated inventory
+        run: |
+          set -euo pipefail
+          cmake -S tools/symphony-validator -B "$RUNNER_TEMP/validator" -G Ninja -DBUILD_TESTING=OFF
+          cmake --build "$RUNNER_TEMP/validator" --target symphony-validator --parallel 2
+          "$RUNNER_TEMP/validator/symphony-validator" check --repo "$PWD" --json > "$RUNNER_TEMP/admission.json"
+          test -z "$(git status --porcelain)"

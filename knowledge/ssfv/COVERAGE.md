@@ -20,7 +20,9 @@ The inventory is intentionally explicit. Directory discovery, file count, langua
 |---|---|---|---|
 | `knowledge/platform` | registered | `ssfv:symphony:platform` | `knowledge/platform/FEATURES.md` |
 | `libraries/knowledge-vector-engine-cpp` | registered | `ssfv:symphony:knowledge-vector-engine-foundation` | `libraries/knowledge-vector-engine-cpp/FEATURES.md` |
+| `tools/sov-ssh-adapter` | registered | `ssfv:symphony:sov-ssh-adapter` | `tools/sov-ssh-adapter/FEATURES.md` |
 | `tools/sov-stdio-adapter` | registered | `ssfv:symphony:sov-stdio-adapter` | `tools/sov-stdio-adapter/FEATURES.md` |
+| `libraries/sdv-cpp` | registered | `ssfv:symphony:sdv-cpp` | `libraries/sdv-cpp/FEATURES.md` |
 | `libraries/sbv-go` | registered | `ssfv:symphony:sbv-go-adapter` | `libraries/sbv-go/FEATURES.md` |
 | `libraries/stav-protocol-go` | registered | `ssfv:symphony:stav-protocol-kernel` | `libraries/stav-protocol-go/FEATURES.md` |
 | `modules/accordare-stav-producer` | registered | `ssfv:symphony:accordare-stav-producer` | `modules/accordare-stav-producer/FEATURES.md` |
@@ -41,6 +43,7 @@ The inventory is intentionally explicit. Directory discovery, file count, langua
 | `modules/scv-graph-duckdb-connector` | registered | `ssfv:symphony:scv-graph-duckdb-connector` | `modules/scv-graph-duckdb-connector/FEATURES.md` |
 | `modules/secure-identity-access-governance` | registered | `ssfv:symphony:ssiag-foundation` | `modules/secure-identity-access-governance/FEATURES.md` |
 | `modules/sev-engine` | registered | `ssfv:symphony:sev-engine` | `modules/sev-engine/FEATURES.md` |
+| `modules/sdv-hivedb` | registered | `ssfv:symphony:sdv-hivedb` | `modules/sdv-hivedb/FEATURES.md` |
 | `modules/shv-engine` | registered | `ssfv:symphony:shv-engine` | `modules/shv-engine/FEATURES.md` |
 | `modules/shv-graph-adapter` | registered | `ssfv:symphony:shv-graph-adapter` | `modules/shv-graph-adapter/FEATURES.md` |
 | `modules/shv-graph-duckdb-connector` | registered | `ssfv:symphony:shv-graph-duckdb-connector` | `modules/shv-graph-duckdb-connector/FEATURES.md` |

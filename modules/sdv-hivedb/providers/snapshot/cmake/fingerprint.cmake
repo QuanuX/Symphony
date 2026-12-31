@@ -1,0 +1,40 @@
+# Copyright (c) 2026 QuanuX
+# SPDX-License-Identifier: AGPL-3.0-only
+cmake_minimum_required(VERSION 3.31)
+
+# Hash the dedicated install as data, including the CMake files, before using it as code.
+# Generate a trusted pin only at the source of the install, never on the receiving host.
+if(NOT IS_ABSOLUTE "${HiveDB_DIR}" OR HiveDB_DIR MATCHES "[][;*?]")
+    message(FATAL_ERROR "Supply an absolute HiveDB_DIR without glob or list characters")
+endif()
+get_filename_component(reader_prefix "${HiveDB_DIR}/../../.." ABSOLUTE)
+if(NOT HiveDB_DIR STREQUAL "${reader_prefix}/lib/cmake/HiveDB" OR IS_SYMLINK "${reader_prefix}"
+   OR NOT EXISTS "${HiveDB_DIR}/HiveDBConfig.cmake")
+    message(FATAL_ERROR "Expected a dedicated reader prefix with lib/cmake/HiveDB")
+endif()
+set(track)
+if(NOT CMAKE_SCRIPT_MODE_FILE)
+    set(track CONFIGURE_DEPENDS)
+endif()
+file(GLOB_RECURSE entries ${track} LIST_DIRECTORIES TRUE RELATIVE "${reader_prefix}"
+     "${reader_prefix}/*")
+set(manifest "")
+foreach(entry IN LISTS entries)
+    set(path "${reader_prefix}/${entry}")
+    if(IS_SYMLINK "${path}" OR NOT entry MATCHES "^[A-Za-z0-9_./+-]+$")
+        message(FATAL_ERROR "Unexpected link or filename in reader install: ${entry}")
+    endif()
+    if(IS_DIRECTORY "${path}")
+        continue()
+    endif()
+    execute_process(COMMAND /bin/test -f "${path}" COMMAND_ERROR_IS_FATAL ANY)
+    if(NOT CMAKE_SCRIPT_MODE_FILE)
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${path}")
+    endif()
+    file(SHA256 "${path}" digest)
+    string(APPEND manifest "${digest}  ${entry}\n")
+endforeach()
+string(SHA256 reader_sha256 "${manifest}")
+if(CMAKE_SCRIPT_MODE_FILE)
+    execute_process(COMMAND "${CMAKE_COMMAND}" -E echo "${reader_sha256}" COMMAND_ERROR_IS_FATAL ANY)
+endif()

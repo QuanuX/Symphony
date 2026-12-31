@@ -30653,3 +30653,356 @@ automatic nested fitting and cross-run holdout history remain unimplemented.
 - deferred_projections: Credentialless builds, sealed outputs and live deployment
 - notes: No configuration evaluation or implicit migration; unavailable operations remain explicit.
 - status: canonical
+
+### Symphony Data Vector
+
+#### SDV intent
+- path: `knowledge/sdv/INTENT.md`
+- title: SDV intent
+- surface_type: contract surface
+- truth_role: Symphony Data Vector
+- owner: SDV maintainers
+- scope: Optional provider selection, decision reconstruction and evidence boundaries.
+- relationships: depends_on -> `knowledge/sdv/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV manifest
+- path: `knowledge/sdv/MANIFEST.md`
+- title: SDV manifest
+- surface_type: contract surface
+- truth_role: Symphony Data Vector Manifest
+- owner: SDV maintainers
+- scope: Optional provider selection, decision reconstruction and evidence boundaries.
+- relationships: depends_on -> `knowledge/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV skill
+- path: `knowledge/sdv/SKILL.md`
+- title: SDV skill
+- surface_type: contract surface
+- truth_role: Investigate a decision
+- owner: SDV maintainers
+- scope: Optional provider selection, decision reconstruction and evidence boundaries.
+- relationships: depends_on -> `knowledge/sdv/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV spec
+- path: `knowledge/sdv/SPEC.md`
+- title: SDV spec
+- surface_type: contract surface
+- truth_role: Symphony Data Vector contract
+- owner: SDV maintainers
+- scope: Optional provider selection, decision reconstruction and evidence boundaries.
+- relationships: depends_on -> `knowledge/sdv/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV admission
+- path: `knowledge/sdv/ADMISSION.md`
+- title: SDV admission
+- surface_type: contract surface
+- truth_role: SDV admission and composition
+- owner: SDV maintainers
+- scope: Optional provider selection, decision reconstruction and evidence boundaries.
+- relationships: depends_on -> `knowledge/sdv/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV HiveDB features
+- path: `modules/sdv-hivedb/FEATURES.md`
+- title: SDV HiveDB features
+- surface_type: contract surface
+- truth_role: Symphony Semantic Features
+- owner: SDV HiveDB maintainers
+- scope: Authorized, bounded reads on selected captures and query views.
+- relationships: depends_on -> `modules/sdv-hivedb/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV HiveDB install
+- path: `modules/sdv-hivedb/INSTALL.md`
+- title: SDV HiveDB install
+- surface_type: contract surface
+- truth_role: Install an SDV provider pair
+- owner: SDV HiveDB maintainers
+- scope: Authorized, bounded reads on selected captures and query views.
+- relationships: depends_on -> `modules/sdv-hivedb/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV HiveDB intent
+- path: `modules/sdv-hivedb/INTENT.md`
+- title: SDV HiveDB intent
+- surface_type: contract surface
+- truth_role: HiveDB provider for SDV
+- owner: SDV HiveDB maintainers
+- scope: Authorized, bounded reads on selected captures and query views.
+- relationships: depends_on -> `modules/sdv-hivedb/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV HiveDB manifest
+- path: `modules/sdv-hivedb/MANIFEST.md`
+- title: SDV HiveDB manifest
+- surface_type: contract surface
+- truth_role: SDV HiveDB provider manifest
+- owner: SDV HiveDB maintainers
+- scope: Authorized, bounded reads on selected captures and query views.
+- relationships: depends_on -> `knowledge/sdv/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV HiveDB skill
+- path: `modules/sdv-hivedb/SKILL.md`
+- title: SDV HiveDB skill
+- surface_type: contract surface
+- truth_role: Inspect HiveDB through SDV
+- owner: SDV HiveDB maintainers
+- scope: Authorized, bounded reads on selected captures and query views.
+- relationships: depends_on -> `modules/sdv-hivedb/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV HiveDB spec
+- path: `modules/sdv-hivedb/SPEC.md`
+- title: SDV HiveDB spec
+- surface_type: contract surface
+- truth_role: HiveDB read provider 0.2.0-dev
+- owner: SDV HiveDB maintainers
+- scope: Authorized, bounded reads on selected captures and query views.
+- relationships: depends_on -> `modules/sdv-hivedb/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV HiveDB providers snapshot spec
+- path: `modules/sdv-hivedb/providers/snapshot/SPEC.md`
+- title: SDV HiveDB providers snapshot spec
+- surface_type: contract surface
+- truth_role: SDV snapshot verification protocol 1
+- owner: SDV HiveDB maintainers
+- scope: Authorized, bounded reads on selected captures and query views.
+- relationships: depends_on -> `modules/sdv-hivedb/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV HiveDB providers query protocol
+- path: `modules/sdv-hivedb/providers/query/PROTOCOL.md`
+- title: SDV HiveDB providers query protocol
+- surface_type: contract surface
+- truth_role: Read-only HiveDB query protocol v1
+- owner: SDV HiveDB maintainers
+- scope: Authorized, bounded reads on selected captures and query views.
+- relationships: depends_on -> `modules/sdv-hivedb/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV HiveDB graphql readme
+- path: `modules/sdv-hivedb/graphql/README.md`
+- title: SDV HiveDB graphql readme
+- surface_type: contract surface
+- truth_role: Symphony SDV · HiveDB persisted GraphQL queries
+- owner: SDV HiveDB maintainers
+- scope: Authorized, bounded reads on selected captures and query views.
+- relationships: depends_on -> `modules/sdv-hivedb/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV C++ features
+- path: `libraries/sdv-cpp/FEATURES.md`
+- title: SDV C++ features
+- surface_type: contract surface
+- truth_role: Symphony Semantic Features
+- owner: SDV C++ maintainers
+- scope: Linked provider sessions, authorized local record operations and bounded replay.
+- relationships: depends_on -> `libraries/sdv-cpp/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV C++ intent
+- path: `libraries/sdv-cpp/INTENT.md`
+- title: SDV C++ intent
+- surface_type: contract surface
+- truth_role: SDV C++ intent
+- owner: SDV C++ maintainers
+- scope: Linked provider sessions, authorized local record operations and bounded replay.
+- relationships: depends_on -> `libraries/sdv-cpp/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV C++ manifest
+- path: `libraries/sdv-cpp/MANIFEST.md`
+- title: SDV C++ manifest
+- surface_type: contract surface
+- truth_role: SDV C++ manifest
+- owner: SDV C++ maintainers
+- scope: Linked provider sessions, authorized local record operations and bounded replay.
+- relationships: depends_on -> `knowledge/sdv/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV C++ skill
+- path: `libraries/sdv-cpp/SKILL.md`
+- title: SDV C++ skill
+- surface_type: contract surface
+- truth_role: Evaluate an SDV provider
+- owner: SDV C++ maintainers
+- scope: Linked provider sessions, authorized local record operations and bounded replay.
+- relationships: depends_on -> `libraries/sdv-cpp/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV C++ spec
+- path: `libraries/sdv-cpp/SPEC.md`
+- title: SDV C++ spec
+- surface_type: contract surface
+- truth_role: SDV C++ provider and replay profile 1
+- owner: SDV C++ maintainers
+- scope: Linked provider sessions, authorized local record operations and bounded replay.
+- relationships: depends_on -> `libraries/sdv-cpp/MANIFEST.md`
+- consumers: Operators, researchers and user-selected tools
+- deferred_projections: Official documentation and deployment
+- notes: Discovery conveys no host authority.
+- status: canonical
+
+#### SDV qxctl sdv.go
+- path: `tools/qxctl/cmd/qxctl/sdv.go`
+- title: SDV qxctl sdv.go
+- surface_type: native read administration implementation or test
+- truth_role: bounded HiveDB dispatch and result verification
+- owner: SDV and qxctl maintainers
+- scope: Read-only commands for immutable snapshots and optional companion queries.
+- relationships: governed_by -> `modules/sdv-hivedb/SPEC.md`
+- consumers: operators, implementers, tests
+- deferred_projections: live service deployment
+- notes: The host supplies the provider binding and access decision.
+- status: canonical
+
+#### SDV qxctl sdv_follow.go
+- path: `tools/qxctl/cmd/qxctl/sdv_follow.go`
+- title: SDV qxctl sdv_follow.go
+- surface_type: native read administration implementation or test
+- truth_role: bounded HiveDB dispatch and result verification
+- owner: SDV and qxctl maintainers
+- scope: Read-only commands for immutable snapshots and optional companion queries.
+- relationships: governed_by -> `modules/sdv-hivedb/SPEC.md`
+- consumers: operators, implementers, tests
+- deferred_projections: live service deployment
+- notes: The host supplies the provider binding and access decision.
+- status: canonical
+
+#### SDV qxctl sdv_follow_test.go
+- path: `tools/qxctl/cmd/qxctl/sdv_follow_test.go`
+- title: SDV qxctl sdv_follow_test.go
+- surface_type: native read administration implementation or test
+- truth_role: bounded HiveDB dispatch and result verification
+- owner: SDV and qxctl maintainers
+- scope: Read-only commands for immutable snapshots and optional companion queries.
+- relationships: governed_by -> `modules/sdv-hivedb/SPEC.md`
+- consumers: operators, implementers, tests
+- deferred_projections: live service deployment
+- notes: The host supplies the provider binding and access decision.
+- status: canonical
+
+#### SDV qxctl sdv_query.go
+- path: `tools/qxctl/cmd/qxctl/sdv_query.go`
+- title: SDV qxctl sdv_query.go
+- surface_type: native read administration implementation or test
+- truth_role: bounded HiveDB dispatch and result verification
+- owner: SDV and qxctl maintainers
+- scope: Read-only commands for immutable snapshots and optional companion queries.
+- relationships: governed_by -> `modules/sdv-hivedb/SPEC.md`
+- consumers: operators, implementers, tests
+- deferred_projections: live service deployment
+- notes: The host supplies the provider binding and access decision.
+- status: canonical
+
+#### SDV qxctl sdv_query_test.go
+- path: `tools/qxctl/cmd/qxctl/sdv_query_test.go`
+- title: SDV qxctl sdv_query_test.go
+- surface_type: native read administration implementation or test
+- truth_role: bounded HiveDB dispatch and result verification
+- owner: SDV and qxctl maintainers
+- scope: Read-only commands for immutable snapshots and optional companion queries.
+- relationships: governed_by -> `modules/sdv-hivedb/SPEC.md`
+- consumers: operators, implementers, tests
+- deferred_projections: live service deployment
+- notes: The host supplies the provider binding and access decision.
+- status: canonical
+
+#### SDV qxctl sdv_session.go
+- path: `tools/qxctl/cmd/qxctl/sdv_session.go`
+- title: SDV qxctl sdv_session.go
+- surface_type: native read administration implementation or test
+- truth_role: bounded HiveDB dispatch and result verification
+- owner: SDV and qxctl maintainers
+- scope: Read-only commands for immutable snapshots and optional companion queries.
+- relationships: governed_by -> `modules/sdv-hivedb/SPEC.md`
+- consumers: operators, implementers, tests
+- deferred_projections: live service deployment
+- notes: The host supplies the provider binding and access decision.
+- status: canonical
+
+#### SDV qxctl sdv_session_test.go
+- path: `tools/qxctl/cmd/qxctl/sdv_session_test.go`
+- title: SDV qxctl sdv_session_test.go
+- surface_type: native read administration implementation or test
+- truth_role: bounded HiveDB dispatch and result verification
+- owner: SDV and qxctl maintainers
+- scope: Read-only commands for immutable snapshots and optional companion queries.
+- relationships: governed_by -> `modules/sdv-hivedb/SPEC.md`
+- consumers: operators, implementers, tests
+- deferred_projections: live service deployment
+- notes: The host supplies the provider binding and access decision.
+- status: canonical
+
+#### SDV qxctl sdv_test.go
+- path: `tools/qxctl/cmd/qxctl/sdv_test.go`
+- title: SDV qxctl sdv_test.go
+- surface_type: native read administration implementation or test
+- truth_role: bounded HiveDB dispatch and result verification
+- owner: SDV and qxctl maintainers
+- scope: Read-only commands for immutable snapshots and optional companion queries.
+- relationships: governed_by -> `modules/sdv-hivedb/SPEC.md`
+- consumers: operators, implementers, tests
+- deferred_projections: live service deployment
+- notes: The host supplies the provider binding and access decision.
+- status: canonical

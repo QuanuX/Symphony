@@ -62,6 +62,7 @@ The platform governance companions under `knowledge/platform/` retain Symphony-w
 - `knowledge/sbv/MANIFEST.md`
 - `modules/sbv-engine/MANIFEST.md`
 
+- `libraries/sdv-cpp/MANIFEST.md`
 - `libraries/snv-common-cpp/MANIFEST.md`
 - `modules/sniv-engine/MANIFEST.md`
 - `modules/snrv-engine/MANIFEST.md`
@@ -89,6 +90,7 @@ The platform governance companions under `knowledge/platform/` retain Symphony-w
 - `knowledge/scv/schv/azure/MANIFEST.md`
 - `knowledge/scv/schv/do/MANIFEST.md`
 - `knowledge/scv/schv/gcp/MANIFEST.md`
+- `knowledge/sdv/MANIFEST.md`
 - `knowledge/sev/MANIFEST.md`
 - `knowledge/sev/schemas/v1/MANIFEST.md`
 - `knowledge/shv/MANIFEST.md`
@@ -139,6 +141,7 @@ The platform governance companions under `knowledge/platform/` retain Symphony-w
 - `modules/sclv-engine/MANIFEST.md`
 - `modules/scv-engine/MANIFEST.md`
 - `modules/scv-graph-duckdb-connector/MANIFEST.md`
+- `modules/sdv-hivedb/MANIFEST.md`
 - `modules/secure-identity-access-governance/MANIFEST.md`
 - `modules/sev-engine/MANIFEST.md`
 - `modules/skvi-engine/MANIFEST.md`
@@ -164,6 +167,8 @@ These exact declarations are the machine-discoverable canonical-surface closure.
 |---|---|---|
 | authority-free shared C++ mechanics | `libraries/knowledge-vector-engine-cpp/` | none |
 | authenticated-session and worktree-reconciliation coordinator | `modules/knowledge-session-coordinator/` | `symphony-knowledge-session` |
+| SDV provider and replay libraries | `libraries/sdv-cpp/` | linked C++ targets |
+| SDV HiveDB read provider | `modules/sdv-hivedb/` | `sdv-hivedb` and optional `hive-query` |
 | SKVI engine | `modules/skvi-engine/` | `symphony-skvi` |
 | SQFV trusted in-process batch library | `modules/sqfv-batch-cpp/` | none |
 | SCLV engine | `modules/sclv-engine/` | `symphony-sclv` |

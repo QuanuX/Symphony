@@ -6,6 +6,12 @@ qxctl is the Go-based local administrative spine for Symphony.
 qxctl is a repository and module inspection/control surface. It is a deterministic local status/inventory/digest tool designed to read and report Symphony repository state and to speak safe administrative commands to independently installed modules.
 
 ## Scope
+The optional Symphony Data Vector reads authenticated HiveDB evidence through
+two host-selected providers. qxctl owns the typed CLI and verifies responses.
+The host controls permissions and supplies the executable pin, immutable store
+descriptor and grant. No SDV command installs plugins, writes data or changes
+the existing Hardware Vector.
+
 qxctl operates as a local utility to verify modules, aggregate contracts, digest runtime inventory, and use safe local administrative APIs. It uses Go 1.26.5 as the current scripted baseline and targets Go 1.27 after general availability and differential conformance. A toolchain migration cannot change protocol bytes or command grammar.
 
 The command tree and flag grammar use Cobra. Viper is a constrained command-configuration mapper: each command configuration that maps an environment value receives a private instance, all keys and environment variables are bound explicitly, and no automatic environment discovery, remote provider, configuration-file discovery, watch/reload, write-back, or secret value is permitted. Dedicated SSIAG and STAV clients retain exclusive responsibility for trusted configuration loading and endpoint authentication.

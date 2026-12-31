@@ -7079,6 +7079,102 @@
     {
       "expectations": [
         {
+          "command_ids": [],
+          "delivery": "runtime_only",
+          "engine_operation_ids": [],
+          "evidence": [
+            "libraries/sdv-cpp/FEATURES.md",
+            "libraries/sdv-cpp/SPEC.md",
+            "libraries/sdv-cpp/sdk/include/sdv/provider.hpp"
+          ],
+          "inherited_from_feature_id": null,
+          "interaction": "invoke",
+          "rationale": "The linked SDK exposes a host policy callback and operates on host-owned data. It has no administrator-maintained configuration, endpoint, implicit store or command dispatcher. Process clients have separate read-only bindings.",
+          "requirement": "required"
+        }
+      ],
+      "feature_id": "ssfv:symphony:sdv-cpp"
+    },
+    {
+      "expectations": [
+        {
+          "command_ids": [
+            "qxcmd:symphony:sdv.hive.capabilities",
+            "qxcmd:symphony:sdv.hive.inspect",
+            "qxcmd:symphony:sdv.hive.plugins"
+          ],
+          "delivery": "direct",
+          "engine_operation_ids": [
+            "engop:symphony:sdv-hivedb.query.capabilities",
+            "engop:symphony:sdv-hivedb.query.plugins",
+            "engop:symphony:sdv-hivedb.snapshot.inspect"
+          ],
+          "evidence": [
+            "knowledge/sdv/SPEC.md",
+            "modules/sdv-hivedb/FEATURES.md",
+            "tools/qxctl/COMMANDS.json"
+          ],
+          "inherited_from_feature_id": null,
+          "interaction": "inspect",
+          "rationale": "Read selected HiveDB evidence under host authorization using independent executable and manifest pins.",
+          "requirement": "required"
+        },
+        {
+          "command_ids": [
+            "qxcmd:symphony:sdv.hive.as-of",
+            "qxcmd:symphony:sdv.hive.follow",
+            "qxcmd:symphony:sdv.hive.lake-scan",
+            "qxcmd:symphony:sdv.hive.receipt",
+            "qxcmd:symphony:sdv.hive.record",
+            "qxcmd:symphony:sdv.hive.scan",
+            "qxcmd:symphony:sdv.hive.session",
+            "qxcmd:symphony:sdv.hive.vector-search"
+          ],
+          "delivery": "direct",
+          "engine_operation_ids": [
+            "engop:symphony:sdv-hivedb.query.lake-scan",
+            "engop:symphony:sdv-hivedb.query.record",
+            "engop:symphony:sdv-hivedb.query.vector-search",
+            "engop:symphony:sdv-hivedb.snapshot.as-of",
+            "engop:symphony:sdv-hivedb.snapshot.follow",
+            "engop:symphony:sdv-hivedb.snapshot.receipt",
+            "engop:symphony:sdv-hivedb.snapshot.scan",
+            "engop:symphony:sdv-hivedb.snapshot.session"
+          ],
+          "evidence": [
+            "knowledge/sdv/SPEC.md",
+            "modules/sdv-hivedb/FEATURES.md",
+            "tools/qxctl/COMMANDS.json"
+          ],
+          "inherited_from_feature_id": null,
+          "interaction": "query",
+          "rationale": "Read selected HiveDB evidence under host authorization using independent executable and manifest pins.",
+          "requirement": "required"
+        },
+        {
+          "command_ids": [
+            "qxcmd:symphony:sdv.hive.verify"
+          ],
+          "delivery": "direct",
+          "engine_operation_ids": [
+            "engop:symphony:sdv-hivedb.snapshot.verify"
+          ],
+          "evidence": [
+            "knowledge/sdv/SPEC.md",
+            "modules/sdv-hivedb/FEATURES.md",
+            "tools/qxctl/COMMANDS.json"
+          ],
+          "inherited_from_feature_id": null,
+          "interaction": "validate",
+          "rationale": "Read selected HiveDB evidence under host authorization using independent executable and manifest pins.",
+          "requirement": "required"
+        }
+      ],
+      "feature_id": "ssfv:symphony:sdv-hivedb"
+    },
+    {
+      "expectations": [
+        {
           "command_ids": [
             "qxcmd:symphony:sev.inspect"
           ],
@@ -10917,9 +11013,9 @@
   ],
   "format_version": 1,
   "forward_gate": "enforce_new_records",
-  "profile_digest": "sha256:2c3da859ee29462343148e16d5e688ec968f124866682b9b2b68ae32f2ba106a",
+  "profile_digest": "sha256:947497822550814e07486c58c2372e53086402c7ee0664befcb03747ad96385f",
   "profile_id": "symphony.registered-features.administration.v1",
   "protocol": "symphony.knowledge.feature-administration-profile.v1",
-  "registered_feature_count": 154,
-  "ssfv_registry_digest": "sha256:b8cc8a76f17ef102260d5cbf872d78461c709f4176be454bf80b5fb11ce04378"
+  "registered_feature_count": 156,
+  "ssfv_registry_digest": "sha256:a3fef8f998dfc2decdecbe17aea23ee708c79f358994fd9253fc2d49f80069a3"
 }

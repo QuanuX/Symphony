@@ -10,15 +10,15 @@ Canonical reviewed policy for `symphony.knowledge.feature-administration-profile
 - SSFV source: `knowledge/ssfv/REGISTRY.md`
 - catalog scope: `registered_partial_catalog`
 - catalog complete: `false`
-- registered feature count: `139`
-- reviewed interaction expectations: `373`
+- registered feature count: `156`
+- reviewed interaction expectations: `431`
 - forward gate: `enforce_new_records`
 
-The 139 registered feature IDs appear exactly once. Their 373 reviewed expectations comprise 362 required, 9 prohibited and 2 not-applicable interactions. Runtime-only and system-orchestrated exceptions retain their owner evidence. The SCV increment adds explicit domain-engine operation mappings and a separately owned qxctl adapter for immutable corpus retention, profile/connection evidence and protected source/graph administration. A source or graph result is not permission, durable selection or a provider action.
+The 156 registered feature IDs appear exactly once. Their 431 reviewed expectations comprise 420 required, 9 prohibited and 2 not-applicable interactions. Runtime-only and system-orchestrated exceptions retain their owner evidence. The SCV increment adds explicit domain-engine operation mappings and a separately owned qxctl adapter for immutable corpus retention, profile/connection evidence and protected source/graph administration. A source or graph result is not permission, durable selection or a provider action.
 
 ## Exact Machine Evidence
 
-The profile digest is `sha256:fbd5112169ecb8ac66b8dd9e61e046b08e5be2acf41c7051108cc48bbbd9e3cc`. Its bound SSFV registry digest is `sha256:eb8a1ac706db3a4ff28639e5da431d4806548e9e1ef665fbe57d171edb01763a`. The expected qxctl registry has 399 leaves with digest `sha256:a5b231308f5361afbe14436003232da8bab6246a20e29ac4e8a1714057c9195b`. These are source-level mappings; installed acceptance also requires exact owner descriptors, receipts and exercised process/storage boundaries. Catalog completeness remains false.
+The profile digest is `sha256:947497822550814e07486c58c2372e53086402c7ee0664befcb03747ad96385f`. Its bound SSFV registry digest is `sha256:a3fef8f998dfc2decdecbe17aea23ee708c79f358994fd9253fc2d49f80069a3`. The expected qxctl registry has 537 leaves with digest `sha256:41e7fdde654e400d6c62fc2cc60b89d3bcad377e0e45452b31736665104db0ea`. These are source-level mappings; installed acceptance also requires exact owner descriptors, receipts and exercised process/storage boundaries. Catalog completeness remains false.
 
 ## Advancement
 
@@ -53,3 +53,5 @@ The non-live SQV administration pass adds six exact native owner adapters and se
 The SNV increment adds five independently installed semantic engines and one neutral shared SDK. Fifteen canonical qxctl leaves cover typed validation/proposals, naming, exact replay, receipt-bound resources, immutable evidence retention and SSIAG-backed named-view selection/recovery. The 31 new reviewed expectations distinguish native pure interpretation from Go filesystem administration. The separately selected optional local collector now adds `snv observe` as the sixteenth SNV leaf. Its three reviewed expectations require exact discovery and native inspection, and mark activation/docking/service lifecycle not applicable. Five semantic engines remain distinct from this independent module. Live buses, provider provisioning and data erasure remain outside the admitted scope.
 
 The November 7 C0/I1 increment adds two experimental features and twelve exact qxctl leaves for the independent SOV Cloudflare adapter. Provider/transport operations remain documentary unavailable capabilities. The profile remains a partial registered catalog, not a claim of every Cloudflare API being administered.
+
+SDV adds twelve commands for verified snapshot and companion reads. One provider feature maps to inspect, query and validate interactions. All three require host-selected immutable evidence. The C++ SDK and replay adapter share an additional linked runtime feature. Its host grants do not enable process-client mutations.

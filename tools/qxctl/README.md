@@ -8,6 +8,36 @@ This tool is seeded with `Go 1.26.5` as the deterministic scripted baseline. Its
 
 ## Usage
 
+### Symphony Data Vector
+
+Use `qxctl sdv hive --help` to inspect the twelve experimental read commands.
+The trusted host selects the provider, immutable directory and independently
+authenticated pins after authorizing access. Neither provider is auto-installed.
+Only use paths under the host's control. Keep the provider, dependencies and
+store immutable while the command runs.
+
+| Provider | Commands | Contract |
+| --- | --- | --- |
+| `sdv-hivedb` | inspect, verify, receipt, as-of, scan, session, follow | `sdv.hivedb.snapshot/1` verifies a D02 tick image and reader pin. Scan returns at most 128 consecutive arrivals. Session and follow use authenticated startup descriptors. |
+| `hive-query` | capabilities, plugins, record, vector-search, lake-scan | `hivedb.query/1` binds the authorized store roles and their identities. A listed component revision alone grants no operation. |
+
+For example, an authorized launcher can read a wide field using the immutable
+directory inherited at descriptor 3. Use `capabilities` with the same flags and
+no sequence or position to discover the enabled routes first.
+
+```sh
+qxctl sdv hive record --json --provider "$query_provider" \
+  --provider-sha256 "$provider_pin" --manifest-sha256 "$grant_pin" \
+  --reference "$reference" --store-fd 3 --sequence 1 --position 1 <"$grant_manifest"
+```
+
+Inspect the record receipt, sequence and root. Keep `valueHex` for exact original
+bytes and `valueText` for a strict UTF-8 view. Preserve the text as received,
+including sub-cent digits, signs and trailing zeroes. A missing field is null,
+an empty field is present. Position zero selects a raw FIX payload. The integer
+tick interface remains independent. No SDV command authorizes writes or invokes
+arbitrary plugin commands.
+
 ### Executable identity
 
 `qxctl --version` and `qxctl version` report the explicit development identity

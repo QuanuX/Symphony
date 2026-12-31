@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# UInt64/Int64 coordinates use canonical decimal strings across both boundaries.
+type Query {
+  inspect: Snapshot!
+  verify: Snapshot!
+  receipt(requestId: String!): Receipt
+  asOf(exchangeNs: String!, knownThrough: String!, maxAgeNs: String): Tick
+  scan(after: String!, knownThrough: String!, first: Int!): Page!
+}
+
+type Snapshot {
+  stream: String!
+  epoch: String!
+  fileId: String!
+  generation: String!
+  rows: String!
+  firstArrival: String
+  lastArrival: String
+  bytes: String!
+  imageSha256: String!
+  rootBlake3: String!
+  logicalBlake3: String!
+}
+
+type Tick {
+  arrivalSeq: String!
+  ingressNs: String!
+  exchangeNs: String!
+  value: String!
+}
+
+type Page {
+  items: [Tick!]!
+  hasMore: Boolean!
+}
+
+type Receipt {
+  requestId: String!
+  generation: String!
+  firstSeq: String!
+  lastSeq: String!
+  rootBlake3: String!
+}

@@ -16,6 +16,16 @@
 
 </div>
 
+## Symphony Data Vector · Public source beta
+
+**Replay a decision with the information available when it was made.** SDV preserves the original quote, the order in which each source reached the strategy and the receipt behind the observation. Compare the recorded view with a later correction and locate the first difference.
+
+[**Run the late quote example**](modules/sdv-hivedb/README.md) · [Provider SDK](libraries/sdv-cpp/sdk/) · [SBV replay](libraries/sdv-cpp/replay/) · [12 qxctl commands](tools/qxctl/README.md#symphony-data-vector) · [GraphQL](modules/sdv-hivedb/graphql/) · [QuanuX HiveDB](https://github.com/QuanuX/HiveDB)
+
+Build this branch from source to use SDV. The platform downloads below remain on the existing public beta.
+
+---
+
 Symphony is developed through **VGAA — Vector-Graph Application Architecture**. Its vectors organize quantitative data, replay, hardware and infrastructure knowledge, and explicit administrative control, with independently installed modules implementing those capabilities. Native engines and SDKs perform the domain work; `qxctl` gives people and agents a common way to inspect, validate and administer the components they select.
 
 Build the environment your work needs. Users can compose programs, introduce modules and integrate approaches beyond those anticipated here. Published tools retain their specific operating contracts; your strategy logic, provider choices, hardware and deployment topology remain under your control.
@@ -319,9 +329,9 @@ The following generated snapshot is validated against the owning source contract
 
 This bounded summary is derived from canonical SSFV coverage and routing, the feature-administration profile, the qxctl command registry, and completed SODV publication records. Edit its source contracts, then regenerate; do not hand-edit the values below.
 
-- SSFV catalog state: `partial`; registered features: **154**; registered owner scopes: **69**; ratified nested features: **79**.
-- Feature-administration expectations: **427** reviewed surfaces; **416** required, **29** evidence-backed exemptions, **9** prohibitions, **0** unreviewed.
-- qxctl stable command identities: **525**.
+- SSFV catalog state: `partial`; registered features: **156**; registered owner scopes: **72**; ratified nested features: **79**.
+- Feature-administration expectations: **431** reviewed surfaces; **420** required, **30** evidence-backed exemptions, **9** prohibitions, **0** unreviewed.
+- qxctl stable command identities: **537**.
 - Registered owner capabilities:
   - `ssfv:symphony:accordare-stav-producer`
   - `ssfv:symphony:knowledge-session-coordinator`
@@ -348,6 +358,8 @@ This bounded summary is derived from canonical SSFV coverage and routing, the fe
   - `ssfv:symphony:scnv-engine`
   - `ssfv:symphony:scv-engine`
   - `ssfv:symphony:scv-graph-duckdb-connector`
+  - `ssfv:symphony:sdv-cpp`
+  - `ssfv:symphony:sdv-hivedb`
   - `ssfv:symphony:sev-engine`
   - `ssfv:symphony:shv-engine`
   - `ssfv:symphony:shv-graph-adapter`
@@ -365,6 +377,7 @@ This bounded summary is derived from canonical SSFV coverage and routing, the fe
   - `ssfv:symphony:snv-local-observer`
   - `ssfv:symphony:sodv-engine`
   - `ssfv:symphony:sov-cloudflare-adapter`
+  - `ssfv:symphony:sov-ssh-adapter`
   - `ssfv:symphony:sov-stdio-adapter`
   - `ssfv:symphony:sov-transport-profile-admin`
   - `ssfv:symphony:sqav-attempt-engine`
@@ -399,7 +412,7 @@ This bounded summary is derived from canonical SSFV coverage and routing, the fe
   - `github.com/QuanuX/Symphony/modules/stav-append-authority` `v0.2.0` (tag `modules/stav-append-authority/v0.2.0`, source `ed7484d70607aa96e64916dd4e59d3972a61980b`)
   - `github.com/QuanuX/Symphony/modules/stav-append-authority` `v0.2.1` (tag `modules/stav-append-authority/v0.2.1`, source `967c005e21a8f153ed453c79baa09fe2ab549f01`)
   - `github.com/QuanuX/Symphony/tools/sov-ssh-adapter` `v0.1.0-dev` (tag `tools/sov-ssh-adapter/v0.1.0-dev`, source `967c005e21a8f153ed453c79baa09fe2ab549f01`)
-- Snapshot digest: `sha256:968479005d559e6660dc395279638379e775d50e6f88cd7ddda32ae59fd6ed56`
+- Snapshot digest: `sha256:b46361d4664e2e0afbe085556318b4eeec0187a1b84daae19a807a4b301c2f6f`
 <!-- symphony:root-summary:v1:end -->
 
 </details>

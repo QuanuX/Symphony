@@ -2,6 +2,15 @@
 
 ## Canonical Surfaces
 
+- `tools/qxctl/cmd/qxctl/sdv.go`
+- `tools/qxctl/cmd/qxctl/sdv_test.go`
+- `tools/qxctl/cmd/qxctl/sdv_session.go`
+- `tools/qxctl/cmd/qxctl/sdv_session_test.go`
+- `tools/qxctl/cmd/qxctl/sdv_follow.go`
+- `tools/qxctl/cmd/qxctl/sdv_follow_test.go`
+- `tools/qxctl/cmd/qxctl/sdv_query.go`
+- `tools/qxctl/cmd/qxctl/sdv_query_test.go`
+
 - `tools/qxctl/internal/knowledgeengine/sbv_sources_test.go`
 - `tools/qxctl/internal/knowledgeengine/sbv_recovery.go`
 - `tools/qxctl/internal/knowledgeengine/sbv_recovery_test.go`
@@ -68,6 +77,10 @@
 - `FEATURES.md`
 - `cmd/qxctl/main.go`
 - `cmd/qxctl/commands.go`
+- `cmd/qxctl/sdv.go`
+- `cmd/qxctl/sdv_session.go`
+- `cmd/qxctl/sdv_follow.go`
+- `cmd/qxctl/sdv_query.go`
 - `cmd/qxctl/version.go`
 - `internal/version/version.go`
 - `internal/version/build_info.go`

@@ -65,6 +65,7 @@ Heavy workloads need not share an exhaust, control, research, or other bus where
 - SCV owns private semantic knowledge about offsite provider resources, offerings, regions, constraints, and hybrid possibilities. SOV acts upon SCV evidence; it does not take SCV semantic ownership.
 - SNV owns Node identity, resource, cluster-relationship, and SNV-bounded naming records through SNIV, SNRV, SCIV, and SCNV.
 - SQV owns Symphony's quantitative framework domain without acquiring user strategy logic. Its six research-data architecture owners are SQAV acquisition, SQMV metadata, SQFV flow, SQTV transformation, SQPV persistence, and SQDV delivery. Its three peer connection classes are SOOV for FIX, SCABV for its component-scoped broker/API bindings, and sovereign SRRAPIV for dedicated Rithmic R API+ C++ integration. Each owner's contract states its implemented extent; ownership alone does not prove provider readiness.
+- SDV owns provider-neutral data access, pinned decision views and the contract for separately authorized local record operations. SQPV and SQDV retain research persistence and consumer delivery. SBV owns experiment semantics. See the [SDV admission review](sdv/ADMISSION.md).
 - SHV owns hardware-capability knowledge through bounded C++ source, catalogue, profile, partition, graph and publication contracts; broad hardware coverage remains extensible.
 - SAV remains the Symphony Accordare Vector.
 - SIV is the Symphony Intelligence Vector. SMCV is its optional Markdown conversion component, and SAIV is reserved for a later integration sub-vector.

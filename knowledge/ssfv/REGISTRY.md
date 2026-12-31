@@ -2,7 +2,7 @@
 
 ## Status
 
-Canonical SSFV feature-routing registry. The partial catalog routes 154 experimental records across 69 owner scopes enumerated by `COVERAGE.md`.
+Canonical SSFV feature-routing registry. The partial catalog routes 156 experimental records across 72 owner scopes enumerated by `COVERAGE.md`.
 
 ## Purpose
 
@@ -1428,6 +1428,24 @@ The literal `None.` beneath `## Canonical Entries` is the only valid empty-regis
 - record_digest: `sha256:7afbf990eac0231463b61cb1ddb9df79dc95872df9fac199240b97e1b2a2b4ed`
 - notes: I4 native credential channels and bounded Cloudflare administration; fixture evidence does not establish live provider qualification.
 
+- feature_id: `ssfv:symphony:sdv-hivedb`
+- feature_file: `modules/sdv-hivedb/FEATURES.md`
+- owner_contract: `modules/sdv-hivedb/SPEC.md`
+- source_scope: `modules/sdv-hivedb`
+- status: `experimental`
+- parent_feature_id: `ssfv:symphony:platform`
+- record_digest: `sha256:8332d14cdd3fe34df0645232f8dedb92b697e7046995e5fd2e5948a0ee69e291`
+- notes: Explicitly selected read-only tick and companion providers.
+
+- feature_id: `ssfv:symphony:sdv-cpp`
+- feature_file: `libraries/sdv-cpp/FEATURES.md`
+- owner_contract: `libraries/sdv-cpp/SPEC.md`
+- source_scope: `libraries/sdv-cpp`
+- status: `experimental`
+- parent_feature_id: `ssfv:symphony:platform`
+- record_digest: `sha256:12a623622ba7971fad99624b59a7468b0d584bec43ad38096a9453576f00f6fd`
+- notes: Linked runtime provider and replay interfaces.
+
 ## Prohibited Entries
 
 Do not register:
@@ -1442,4 +1460,4 @@ Do not register:
 
 ## Non-Authorization Statement
 
-This 154-record registry is an explicitly partial catalog governed by `COVERAGE.md`. It does not authorize an unratified feature record, an unregistered distributed file, repository-wide or installed-host completeness, complete legacy-invariant coverage, engine-decided feature-worthiness, or canonical mutation.
+This 156-record registry is an explicitly partial catalog governed by `COVERAGE.md`. It does not authorize an unratified feature record, an unregistered distributed file, repository-wide or installed-host completeness, complete legacy-invariant coverage, engine-decided feature-worthiness, or canonical mutation.

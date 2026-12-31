@@ -4,6 +4,9 @@
 Any caller operating within its effective target-host permission should use `qxctl` as the primary local administrative spine to verify repository status, module integrity, and runtime inventory. Caller type does not expand or reduce authority.
 
 ## Command Examples
+- `go run ./cmd/qxctl sdv hive --help`
+- `go run ./cmd/qxctl sdv hive capabilities --help`
+- `go run ./cmd/qxctl sdv hive record --help`
 - `go run ./cmd/qxctl status`
 - `go run ./cmd/qxctl status --json`
 - `go run ./cmd/qxctl commands expected --json`

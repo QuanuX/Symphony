@@ -1,0 +1,7 @@
+# Copyright (c) 2026 QuanuX
+# SPDX-License-Identifier: AGPL-3.0-only
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(OpenSSL 3 COMPONENTS Crypto)
+include("${CMAKE_CURRENT_LIST_DIR}/SymphonySDVReplayTargets.cmake")
+check_required_components(SymphonySDVReplay)
