@@ -3,11 +3,11 @@
   "baseline_commit": "4499b25170fc958d9f15f2c8d9446878060d3b78",
   "baseline_note": "Prior main commit before this dependency-alignment change; source_inputs binds the projected source bytes. This is not a claim to be the final commit or a release authorization.",
   "scope": {
-    "component_root_count": 73,
-    "module_root_count": 61,
-    "library_root_count": 4,
+    "component_root_count": 75,
+    "module_root_count": 62,
+    "library_root_count": 5,
     "tool_root_count": 8,
-    "native_component_count": 60,
+    "native_component_count": 61,
     "native_installable_count": 59,
     "required_profile_native_package_count": 57,
     "legacy_duckdb_package_count": 2,
@@ -155,6 +155,12 @@
       "category": "modules",
       "disposition": "native_cmake_root",
       "evidence": "modules/scv-graph-duckdb-connector/CMakeLists.txt"
+    },
+    {
+      "path": "modules/sdv-hivedb",
+      "category": "modules",
+      "disposition": "native_cmake_root",
+      "evidence": "modules/sdv-hivedb/CMakeLists.txt"
     },
     {
       "path": "modules/secure-identity-access-governance",
@@ -383,6 +389,12 @@
       "category": "libraries",
       "disposition": "go_module",
       "evidence": "libraries/sbv-go/go.mod"
+    },
+    {
+      "path": "libraries/sdv-cpp",
+      "category": "libraries",
+      "disposition": "independently_configured_source_sdks",
+      "evidence": "libraries/sdv-cpp/MANIFEST.md"
     },
     {
       "path": "libraries/snv-common-cpp",
@@ -3573,6 +3585,38 @@
       "allowed_shared_implementation_sources": [],
       "allowed_test_implementation_sources": [],
       "qualification_group": "cloud"
+    },
+    {
+      "component_id": "sdv-hivedb",
+      "path": "modules/sdv-hivedb",
+      "project_version": "0.2.0",
+      "package_release_version": null,
+      "installed_options": {},
+      "artifact_targets": [],
+      "first_party_sdk_dependencies": [],
+      "dependency_paths_in_build_order": [],
+      "exported_packages": [],
+      "installable": false,
+      "installed_sdk_consumer_checks": [],
+      "allowed_shared_implementation_sources": [],
+      "allowed_test_implementation_sources": [],
+      "qualification_group": "sdv",
+      "staging": {
+        "destination": "libexec/symphony/sdv-hivedb/0.2.0-dev",
+        "required_inputs": [
+          "SDV_SNAPSHOT",
+          "SDV_SNAPSHOT_SHA256"
+        ],
+        "optional_pair": [
+          "SDV_QUERY",
+          "SDV_QUERY_SHA256"
+        ],
+        "source_sdk_roots": [
+          "libraries/sdv-cpp/sdk",
+          "libraries/sdv-cpp/replay"
+        ],
+        "harness": "modules/sdv-hivedb/tests/verify.sh"
+      }
     }
   ],
   "native_build_order": [
@@ -3635,7 +3679,8 @@
     "tools/authoring-cpp",
     "tools/symphony-validator",
     "modules/ssiag-provider-private-store",
-    "modules/sov-cloudflare-adapter"
+    "modules/sov-cloudflare-adapter",
+    "modules/sdv-hivedb"
   ],
   "go_workspace": {
     "path": "go.work",
@@ -9978,7 +10023,7 @@
     "records": [
       {
         "path": "cmake/mvp-release-identities.json",
-        "sha256": "1e0965f3083df1c61122085ff99994fce15206719d99aa76cba6e050fabe81f3",
+        "sha256": "5ee554dc6f618c7cb54afb491ac9986b85fe58e40c344e8aaa9056304dcf43d1",
         "schema_ids": [],
         "schema_dialect": null,
         "protocol": "symphony.mvp.release-identities.v1",
@@ -9990,7 +10035,7 @@
       },
       {
         "path": "knowledge/FEATURE-ADMINISTRATION-PROFILE.json",
-        "sha256": "b8a94a7db72c50e854167985e0c5c138e6e2bbad393e25af40b3818620215cbc",
+        "sha256": "08d8de97359f027bfc252701d5b9b771a799075b64796f88e609e3be02c08fe2",
         "schema_ids": [],
         "schema_dialect": null,
         "protocol": "symphony.knowledge.feature-administration-profile.v1",
@@ -16580,7 +16625,7 @@
       },
       {
         "path": "tools/qxctl/COMMANDS.json",
-        "sha256": "a43e2aa0aa482241a1277ded775e806076d604a81b623ed7ccbc616daf46b027",
+        "sha256": "7878d832b7100dd0573101a732a6d43942bd0ee69e4040ba87bd2395f90ada91",
         "schema_ids": [],
         "schema_dialect": null,
         "protocol": "symphony.qxctl.command-registry.v1",
@@ -20025,7 +20070,7 @@
     },
     {
       "path": "cmake/mvp-release-identities.json",
-      "sha256": "1e0965f3083df1c61122085ff99994fce15206719d99aa76cba6e050fabe81f3"
+      "sha256": "5ee554dc6f618c7cb54afb491ac9986b85fe58e40c344e8aaa9056304dcf43d1"
     },
     {
       "path": "cmake/notices/CaptureExternal.cmake",
@@ -20073,7 +20118,7 @@
     },
     {
       "path": "knowledge/FEATURE-ADMINISTRATION-PROFILE.json",
-      "sha256": "9827843e952e6dc2aa396d01fd6c9c6a094befa441391fd1dbe4702b5d1a3da1"
+      "sha256": "08d8de97359f027bfc252701d5b9b771a799075b64796f88e609e3be02c08fe2"
     },
     {
       "path": "knowledge/INVARIANT-OWNERSHIP.json",
@@ -21220,6 +21265,14 @@
       "sha256": "28913ad6d411119e9d7e8b6edfc6646ffdac8f59a3bbe7529610db369c999009"
     },
     {
+      "path": "libraries/sdv-cpp/replay/CMakeLists.txt",
+      "sha256": "7f0a70abfa522f054945491effbaca812fc9e5d24c8c25bd518d600755046678"
+    },
+    {
+      "path": "libraries/sdv-cpp/sdk/CMakeLists.txt",
+      "sha256": "cdd3c1512e58bdd559ef3295c3090383ae9c3d04d2ee1a7b86123a1acaf5544e"
+    },
+    {
       "path": "libraries/snv-common-cpp/CMakeLists.txt",
       "sha256": "a5e93d1855f4ef15394fe2bfade0c9dac87f1a21bff22e07b15141838507b542"
     },
@@ -21698,6 +21751,30 @@
     {
       "path": "modules/scv-graph-duckdb-connector/tests/fixtures/maintenance-wire.json",
       "sha256": "7e5aca828f1d73fbe28786b4b09b7cef134b3f62399089d34b285b4528622686"
+    },
+    {
+      "path": "modules/sdv-hivedb/CMakeLists.txt",
+      "sha256": "917c7f975f4f6f6062e5651129aa4a2f01366cde79e3b169aa89e6a3f018ca55"
+    },
+    {
+      "path": "modules/sdv-hivedb/graphql/package-lock.json",
+      "sha256": "639385bcb1ef78da5e5534e390fd1ebf623a50f80c71df180ff1f19e696ca316"
+    },
+    {
+      "path": "modules/sdv-hivedb/graphql/package.json",
+      "sha256": "2cedd516499b0ee5c046da37d824f5b9d8099c081fa7c93e079b0dea5f2837af"
+    },
+    {
+      "path": "modules/sdv-hivedb/providers/query/CMakeLists.txt",
+      "sha256": "0f7917243f751cd109a40e23ec75a8211be78f27da78790aa00314cf3c34a1d3"
+    },
+    {
+      "path": "modules/sdv-hivedb/providers/snapshot/CMakeLists.txt",
+      "sha256": "306770ec01e826e8329024bb430b61c6876852e41f7b2b3e9abd2a6ac8f944a5"
+    },
+    {
+      "path": "modules/sdv-hivedb/tests/verify.sh",
+      "sha256": "0a968d290a07c7d80c279344ab6664913ff89f3cb7e5cc22d96b3f6228c313c0"
     },
     {
       "path": "modules/secure-identity-access-governance/cmd/symphony-ssiag/main.go",
@@ -22897,7 +22974,7 @@
     },
     {
       "path": "tools/qxctl/COMMANDS.json",
-      "sha256": "d8d150e575671de25aade6b497abc1841ec4b34258b4c182674e0bdbf2573cf4"
+      "sha256": "7878d832b7100dd0573101a732a6d43942bd0ee69e4040ba87bd2395f90ada91"
     },
     {
       "path": "tools/qxctl/cmd/qxctl/accordare_host.go",
@@ -22905,7 +22982,7 @@
     },
     {
       "path": "tools/qxctl/cmd/qxctl/cli_errors.go",
-      "sha256": "f57190bca299aa24532a1019d0ceac13a7d849b3fb7274d04b1c6143127870e3"
+      "sha256": "66ba855df5d0d93a950a6f0a98b5e94b43f680b453f391d705b832eb6a931dce"
     },
     {
       "path": "tools/qxctl/cmd/qxctl/command_manifest.go",
@@ -22917,7 +22994,7 @@
     },
     {
       "path": "tools/qxctl/cmd/qxctl/commands.go",
-      "sha256": "f4f43c87da795ef84bd93c2359c26e259d5cc6a9a8115e52ad919c355cf802d3"
+      "sha256": "718b29acd48a7f49f5fd40577b5bc15e1a2804784740daefc26aa0be56659014"
     },
     {
       "path": "tools/qxctl/cmd/qxctl/lifecycle.go",
@@ -23026,6 +23103,22 @@
     {
       "path": "tools/qxctl/cmd/qxctl/scv_workflow.go",
       "sha256": "0a04040321fc4008399123130f3c7aa649a1d306b6dbee0a036e38743c364f6c"
+    },
+    {
+      "path": "tools/qxctl/cmd/qxctl/sdv.go",
+      "sha256": "42b6f4c3d14880d6f0101c09aa4c53bd92b2f8920073e30a7ba3c851c4491ab4"
+    },
+    {
+      "path": "tools/qxctl/cmd/qxctl/sdv_follow.go",
+      "sha256": "1afe7d1bcb013a98c20db2e1f951b08f802e38a3d89fca2cebf1ec59e9f7f2a2"
+    },
+    {
+      "path": "tools/qxctl/cmd/qxctl/sdv_query.go",
+      "sha256": "e538b40f70dfc9bba9432460cc619481d8762d61de0672dcff8ba640f0ef6451"
+    },
+    {
+      "path": "tools/qxctl/cmd/qxctl/sdv_session.go",
+      "sha256": "a837a541f275b8e4e13cd5f4f2447c4804a42ee2d03f9e0014a10e40b040759d"
     },
     {
       "path": "tools/qxctl/cmd/qxctl/shv.go",

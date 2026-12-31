@@ -7,6 +7,7 @@ This C++26 preview lets a host bind one dataset, authorize each operation and in
 | [Provider and Session](include/sdv/provider.hpp) | Describe provider capabilities, apply host policy and keep uncertain writes blocked |
 | [Reference](include/sdv/reference.hpp) | Bounded in-memory provider for examples and compatibility checks |
 | [HiveDBRecords](include/sdv/hivedb.hpp) | Local HiveDB D02 record persistence with receipt verification |
+| [HiveDBReadPair](include/sdv/hivedb.hpp) | Optional read failover between verified closed copies at one exact receipt |
 | [Conformance](include/sdv/conformance.hpp) | Reusable read fixture and disposable-store write checks |
 
 ## Build and install
@@ -87,3 +88,19 @@ To support writes, implement `commit` and `lookup`, advertise append, reconcile 
 An operation mask describes available functionality. The host supplies a separate policy on every session. Keep policy callbacks non-reentrant and access a binding from one serialized owner. The caller authenticates the provider, scopes directory access, enforces isolation and records audit evidence. In-process code shares host privileges.
 
 Copyright © 2026 QuanuX. Licensed under AGPL-3.0-only.
+
+## Fail over a pinned read
+
+Use `HiveDBReadPair` with two independently retained, closed D02 copies of the same singleton record history. The host authenticates the expected final receipt and the stream, epoch, file and dataset identity before selecting either path. Keep the supplied absolute directories distinct and immutable for the lifetime of the binding. Serialize access and retain the pair as long as any borrowed session is in use.
+
+```cpp
+// The host supplies both paths, the original receipt and two access policies.
+sdv::v1::HiveDBReadPair pair(dataset, primary, standby, stream, epoch, file,
+                             verified_head, principal, primary_policy, standby_policy);
+auto value = pair.session().read(request_id, verified_head.root);
+auto source = pair.route();
+```
+
+The primary policy checks every request. Only a missing primary directory before opening the store allows a switch. The standby policy checks every standby read in addition to the primary grant. The first read on each route checks an exact manifest and every referenced batch, with a 64 MiB aggregate encoded payload limit and the native HiveDB per-object and manifest limits. Subsequent reads recheck the pinned head and selected object. A successful lookup miss stays a miss. The const session also works with `sdv::replay::read_prefix`.
+
+A failed storage check, a missing batch, a rejected standby grant or a divergent replica leaves that binding failed. Explicitly select a fresh binding after investigation. A successful switch stays on standby even if the old path returns. The adapter has no write, promotion, network or retry authority. The host controls timeouts and isolation. The [local test](tests/records.cpp) removes the primary path between reads and exercises stale, partial and conflicting copies in a disposable directory.

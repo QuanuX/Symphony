@@ -91,6 +91,10 @@
       "disposition": "native_cmake_root"
     },
     {
+      "path": "modules/sdv-hivedb",
+      "disposition": "native_cmake_root"
+    },
+    {
       "path": "modules/secure-identity-access-governance",
       "disposition": "go_module"
     },
@@ -241,6 +245,10 @@
     {
       "path": "libraries/sbv-go",
       "disposition": "go_module"
+    },
+    {
+      "path": "libraries/sdv-cpp",
+      "disposition": "independently_configured_source_sdks"
     },
     {
       "path": "libraries/snv-common-cpp",
@@ -735,6 +743,18 @@
       "known_internal_skips": [
         "SKIP provider coverage is an exact .5 addition"
       ]
+    },
+    {
+      "path": "modules/sdv-hivedb",
+      "group": "sdv",
+      "configure_options": {},
+      "ctests": [],
+      "direct_tests": [],
+      "excluded_direct_tests": [],
+      "known_internal_skips": [],
+      "no_native_suite_reason": "This project stages digest-pinned executables. The separate SDV source campaign builds and tests both providers, the SDK, replay and installed consumer before checking qxctl and GraphQL.",
+      "standalone_harness": "modules/sdv-hivedb/tests/verify.sh",
+      "workflow": ".github/workflows/sdv.yml"
     },
     {
       "path": "modules/sev-engine",
@@ -2806,8 +2826,8 @@
     "Source-only prototypes and operational/provider activation are not admitted by this manifest."
   ],
   "native_totals": {
-    "roots": 60,
-    "ctests": 176,
+    "roots": 61,
+    "ctests": 178,
     "direct_tests": 17
   },
   "duckdb_installed_campaign": {

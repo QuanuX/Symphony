@@ -49,6 +49,10 @@ The [check script](tests/verify.sh) builds distinct full and reader-only HiveDB 
 
 The optional [extended queries](graphql/README.md#focused-qualification) use additional vector, lake and flat-file tools. A host without a requested capability must reject the request. An unavailable source, gap, verification failure and valid lookup miss have different meanings.
 
+## Backtest the historical view
+
+The [installed SBV qualification](../../libraries/sdv-cpp/replay/tests/launch/) checks a real backtest after the primary capture path disappears. The read-only standby must reproduce the original 15-event dataset exactly, even though it also contains a sixteenth event with an earlier exchange timestamp. Check the evidence for the selected cut, delivered bytes, census, export and durable jobs together.
+
 ## Release scope
 
 This is an experimental source beta on the `sdv` branch. The default Symphony binaries do not include this integration. The examples qualify local evidence handling and the native strategy interface. A record receipt does not establish feed completeness, exchange execution, retention compliance or replica durability.

@@ -4,7 +4,9 @@
 #include <sdv/provider.hpp>
 #include <hivedb/records.hpp>
 #include <filesystem>
+#include <fstream>
 #include <span>
+#include <vector>
 
 #ifdef HIVEDB_READER_ONLY
 #error "SDV record writes require the full HiveDB SDK"
@@ -64,6 +66,7 @@ public:
   [[nodiscard]] Descriptor describe() const override { return descriptor_; }
 
 private:
+  friend class HiveDBReadPair;
   Descriptor descriptor_;
   std::filesystem::path directory_;
   Id stream_, epoch_, file_;
@@ -153,6 +156,142 @@ private:
         throw Error(Code::conflict, "request content or parent has changed");
       return std::move(result.receipt);
     });
+  }
+};
+
+// A host-selected pair of closed D02 copies at one authenticated receipt.
+// Only the const session is exposed. The binding can never acquire a writer.
+class HiveDBReadPair final : private Provider {
+public:
+  enum class Route { primary, standby, failed };
+
+  HiveDBReadPair(std::string dataset, std::filesystem::path primary, std::filesystem::path standby,
+                 Id stream, Id epoch, Id file, Receipt head, std::string principal,
+                 Policy primary_policy, Policy standby_policy)
+      : primary_(dataset, std::move(primary), stream, epoch, file),
+        standby_(std::move(dataset), std::move(standby), stream, epoch, file),
+        head_(std::move(head)), principal_(std::move(principal)),
+        standby_policy_(std::move(standby_policy)),
+        session_(*this, principal_, std::move(primary_policy)) {
+    if (!standby_policy_)
+      throw Error(Code::denied, "explicit standby policy required");
+    const auto valid_path = [](const std::filesystem::path &p) {
+      return p.has_filename() && p.lexically_normal() == p &&
+             p.native().find(std::filesystem::path::value_type{}) == p.native().npos;
+    };
+    if (!valid_path(primary_.directory_) || !valid_path(standby_.directory_) ||
+        primary_.directory_ == standby_.directory_ ||
+        !head_.request_id || !head_.arrival || head_.generation != head_.arrival ||
+        !detail::token(head_.root))
+      throw Error(Code::invalid, "distinct paths and an exact singleton head required");
+    (void)detail::native([&] { return detail::digest(head_.root); });
+  }
+
+  [[nodiscard]] const Session &session() const & noexcept { return session_; }
+  const Session &session() const && = delete;
+  [[nodiscard]] Route route() const noexcept { return route_; }
+
+private:
+  HiveDBRecords primary_, standby_;
+  Receipt head_;
+  std::string principal_;
+  Policy standby_policy_;
+  Route route_ = Route::primary;
+  bool admitted_ = false;
+  Session session_;
+
+  Descriptor describe() const override {
+    auto d = primary_.describe();
+    d.operations = read_only;
+    return d;
+  }
+
+  // Only absence of the entire directory *before* opening the primary is
+  // eligible. A partial directory, symlink or other I/O error is terminal.
+  static bool absent(const std::filesystem::path &path) {
+    std::error_code ec;
+    const auto status = std::filesystem::symlink_status(path, ec);
+    if (ec == std::errc::no_such_file_or_directory)
+      return true;
+    if (ec || !std::filesystem::is_directory(status))
+      throw Error(Code::unavailable, "invalid record directory");
+    return false;
+  }
+
+  // Verify every referenced object before the first disclosure on a route.
+  // RecordSnapshot alone also accepts active stores with an unpublished tail.
+  void admit(const HiveDBRecords &binding, const hivedb::RecordSnapshot &store) const {
+    namespace fs = std::filesystem;
+    const auto path = binding.directory_ / "manifest.hive";
+    std::error_code ec;
+    if (!fs::is_regular_file(fs::symlink_status(path, ec)) || ec ||
+        fs::hard_link_count(path, ec) != 1 || ec)
+      throw Error(Code::unavailable, "expected an unaliased manifest");
+    const auto size = fs::file_size(path, ec);
+    if (ec || !size || size > hivedb::Limits{}.max_bytes)
+      throw Error(Code::limit, "invalid manifest size");
+    std::ifstream input(path, std::ios::binary);
+    std::vector<std::uint8_t> image(static_cast<std::size_t>(size));
+    if (!input.read(reinterpret_cast<char *>(image.data()), static_cast<std::streamsize>(size)) ||
+        input.peek() != std::char_traits<char>::eof() || input.bad())
+      throw Error(Code::unavailable, "unstable record manifest");
+    hivedb::OpenOptions options;
+    options.expected_file_id = binding.file_;
+    options.expected_root = store.manifest().root();
+    const auto exact = hivedb::decode_exact(image, options);
+    if (exact.degraded() || exact.generation() != head_.generation)
+      throw Error(Code::corrupt, "incomplete record manifest");
+    const auto last = store.resolve(head_.request_id);
+    if (!last || HiveDBRecords::convert(*last) != head_)
+      throw Error(Code::stale, "head receipt mismatch");
+    std::size_t budget = 64U << 20;
+    Id seen = 0;
+    store.scan([&](Id seq, const hivedb::Record &row) {
+      if (seq != ++seen || row.kind != hivedb::RecordKind::wide || !row.exchange_ns)
+        throw Error(Code::corrupt, "invalid record prefix");
+      if (row.payload.size() > budget)
+        throw Error(Code::limit, "record prefix exceeds admission budget");
+      budget -= row.payload.size();
+      const auto wide = hivedb::decode_wide(row.payload);
+      if (wide.width != 1 || wide.at(1).value_or(std::string_view{}).size() > max_value_bytes)
+        throw Error(Code::unsupported, "expected an SDV record prefix");
+    });
+    if (seen != head_.generation)
+      throw Error(Code::stale, "incomplete record prefix");
+  }
+
+  std::optional<Observation> fetch(Id id, std::string_view head) override {
+    // Session has already rechecked the primary authority, even on standby.
+    if (head != head_.root)
+      throw Error(Code::stale, "read outside the selected receipt");
+    if (route_ == Route::failed)
+      throw Error(Code::unavailable, "failed binding requires explicit reselection");
+    try {
+      if (route_ == Route::primary && absent(primary_.directory_)) {
+        route_ = Route::standby;
+        admitted_ = false;
+      }
+      if (route_ == Route::standby &&
+          !standby_policy_({session_.descriptor(), principal_, Operation::read, id, head}))
+        throw Error(Code::denied, "standby read denied");
+      const auto &binding = route_ == Route::primary ? primary_ : standby_;
+      return detail::native([&]() -> std::optional<Observation> {
+        const auto store = binding.snapshot(detail::digest(head_.root));
+        if (store.manifest().version() != 2 || store.manifest().degraded() ||
+            store.size() != head_.generation)
+          throw Error(Code::corrupt, "expected the selected healthy D02 head");
+        if (!admitted_) {
+          admit(binding, store);
+          admitted_ = true;
+        }
+        if (const auto receipt = store.resolve(id))
+          return HiveDBRecords::decode(store, *receipt);
+        return std::nullopt;
+      });
+    } catch (...) {
+      route_ = Route::failed;
+      throw;
+    }
   }
 };
 } // namespace sdv::v1

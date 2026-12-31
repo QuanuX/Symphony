@@ -2,7 +2,7 @@
 # Installed native execution only. No live provider or credential requests.
 set -eu
 umask 077
-[ "$#" -eq 2 ] || { echo 'usage: run.sh /absolute/installed-prefix /absolute/fresh-work' >&2; exit 2; }
+{ [ "$#" -eq 2 ] || [ "$#" -eq 4 ]; } || { echo 'usage: run.sh /absolute/installed-prefix /absolute/fresh-work [/absolute/sdv-bridge sha256]' >&2; exit 2; }
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd -P)
 prefix=$(CDPATH= cd -- "$1" && pwd -P)
 case "$2" in /*) ;; *) echo 'absolute fresh work required' >&2; exit 2;; esac
@@ -46,7 +46,18 @@ cmp "$repo/tools/sov-stdio-adapter/go.mod" "$work/adapter-source/go.mod"
 (cd "$work/source" && go build -trimpath -o "$work/bin/qualify" main.go) >"$work/logs/build-driver.log" 2>&1
 cmake -S "$work/source" -B "$work/fixtures" -DSBV_PREFIX="$prefix" >"$work/logs/configure-fixtures.log" 2>&1
 cmake --build "$work/fixtures" --parallel 2 >"$work/logs/build-fixtures.log" 2>&1
-"$work/fixtures/launch-data" "$work/outputs/fixture.dbn"
+if [ "$#" -eq 4 ]; then
+  case "$3" in /*) ;; *) echo 'absolute SDV bridge path required' >&2; exit 2;; esac
+  [ -x "$3" ] && [ -f "$3" ] && [ ! -L "$3" ] || exit 2
+  cp "$3" "$work/bin/sdv-sbv-bridge"
+  observed=$(shasum -a 256 "$work/bin/sdv-sbv-bridge") || exit 1
+  [ "${observed%% *}" = "$4" ] || { echo 'SDV bridge identity mismatch' >&2; exit 1; }
+  "$work/fixtures/launch-data" "$work/outputs/original.dbn"
+  "$work/bin/sdv-sbv-bridge" "$work/outputs/original.dbn" "$work/outputs/fixture.dbn" "$work/streams" > "$work/outputs/sdv-bridge.json"
+  cmp "$work/outputs/original.dbn" "$work/outputs/fixture.dbn"
+else
+  "$work/fixtures/launch-data" "$work/outputs/fixture.dbn"
+fi
 git -C "$repo" rev-parse HEAD > "$work/outputs/source-commit.txt"
 git -C "$repo" diff --stat > "$work/outputs/source-working-diff.txt"
 uname -a > "$work/outputs/host.txt"
@@ -57,5 +68,6 @@ if [ "$(uname -s)" = Darwin ]; then sw_vers > "$work/outputs/os-release.txt"; el
   cat /etc/os-release > "$work/outputs/os-release.txt"
   getconf GNU_LIBC_VERSION > "$work/outputs/libc-version.txt"
 fi
-"$work/bin/qualify" "$prefix" "$work" >"$work/logs/qualification.log" 2>&1
+if [ "$#" -eq 4 ]; then set -- "$4"; else set --; fi
+"$work/bin/qualify" "$prefix" "$work" "$@" >"$work/logs/qualification.log" 2>&1
 cat "$work/logs/qualification.log"

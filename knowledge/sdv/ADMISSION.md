@@ -9,7 +9,7 @@ This experimental source integration is independently selectable. The platform's
 | SAV, SEV | A host chooses a provider and a compatible descriptor, protocol and installed ABI. Reject drift. Review changes to evidence formats, owners or compatibility at their source. No automatic docking or live composition mutation. |
 | SQAV, SQMV, SQFV, SQTV | The source supplies positions, gap evidence and rights. Preserve units, time roles, lineage and original bytes through transfer and transformation. The host supplies lifetime and flow control. |
 | SQPV, SQDV | These retain research persistence, durability, delivery and resume semantics. An SDV receipt never serves as a destination acknowledgement. |
-| SBV | The sample adapter feeds one admitted MBO prefix to the strategy interface. SBV owns experiment selection, results and execution models. |
+| SBV | The [installed launch test](../../libraries/sdv-cpp/replay/tests/launch/) verifies a closed standby, delivers an admitted MBO prefix and exercises the strategy interface, census, typed export and durable job recovery. SBV owns experiment selection, results and execution models. |
 | SHV, SCV, SNV | Hardware capacity, cloud placement and node identity may be independently bound as investigation evidence. No infrastructure credentials or provisioning are required. |
 | SACV, SIV | Hosts may bind an authenticated tool to persisted documents. There is no remote API registration, agent autonomy, listener or open-ended query endpoint. |
 | SSIAG, STAV, Accordare | No new administrative mutation is exposed. A host using local append must separately authorize and serialize it, preserve intent and audit the terminal outcome. No host audit integration is implied by a record receipt. |

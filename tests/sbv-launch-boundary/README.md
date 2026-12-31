@@ -69,3 +69,7 @@ macOS run is development evidence only. A hosted ARM result satisfies the user's
 current Ubuntu ARM qualification choice; it makes no assertion about a physical
 DGX Spark image, driver, GPU or filesystem. Success is the recorded small CPU
 profile, not large-scale, WAN, independent-principal or performance acceptance.
+
+## Optional SDV input
+
+The [SDV bridge](../../libraries/sdv-cpp/replay/tests/launch/) adds a process check for a closed, verified HiveDB capture. Select its absolute executable path and expected SHA-256 as the third and fourth arguments to `run.sh`. The harness copies and checks the executable, runs it on the generated source and compares the reconstructed data byte for byte before starting SBV. Failure to produce verified proof fails the run. The standard two-argument invocation keeps its original fixture and needs no HiveDB installation.

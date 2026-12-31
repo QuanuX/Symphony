@@ -12,19 +12,22 @@ concurrency:
 jobs:
   evidence:
     if: github.repository == 'QuanuX/Symphony' && github.ref == 'refs/heads/sdv'
-    name: Verified reads and replay on ${{ matrix.arch }}
-    timeout-minutes: 35
+    name: SDV and SBV on ${{ matrix.runner }} (${{ matrix.arch }})
+    timeout-minutes: 60
     strategy:
       max-parallel: 1
       fail-fast: false
       matrix:
         include:
-          - {runner: ubuntu-24.04, arch: x86_64}
-          - {runner: ubuntu-24.04-arm, arch: aarch64}
+          - {runner: ubuntu-24.04, arch: x86_64, cc: clang-18, cxx: clang++-18}
+          - {runner: ubuntu-24.04-arm, arch: aarch64, cc: clang-18, cxx: clang++-18}
+          - {runner: ubuntu-26.04, arch: x86_64, cc: clang-21, cxx: clang++-21}
+          - {runner: macos-15, arch: arm64, cc: /usr/bin/clang, cxx: /usr/bin/clang++}
     runs-on: ${{ matrix.runner }}
     env:
-      CC: clang-18
-      CXX: clang++-18
+      CC: ${{ matrix.cc }}
+      CXX: ${{ matrix.cxx }}
+      CMAKE_BUILD_PARALLEL_LEVEL: '4'
       GOMAXPROCS: '2'
       CTEST_PARALLEL_LEVEL: '1'
     steps:
@@ -43,13 +46,26 @@ jobs:
           test "$(uname -m)" = "$EXPECTED_ARCH"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           node -e 'if (+process.versions.node.split(".")[0] < 20) process.exit(1)'
-          sudo apt-get -o Acquire::Retries=3 update
-          sudo apt-get install -y --no-install-recommends clang-18 ninja-build libssl-dev nlohmann-json3-dev jq libdigest-sha-perl
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            sudo apt-get -o Acquire::Retries=3 update
+            sudo apt-get install -y --no-install-recommends "$CC" ninja-build libssl-dev nlohmann-json3-dev jq libdigest-sha-perl
+          else
+            echo 'DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer' >> "$GITHUB_ENV"
+            for dep in ninja openssl@3 nlohmann-json jq; do
+              brew list --versions "$dep" >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install "$dep"
+            done
+            echo "OPENSSL_ROOT_DIR=$(brew --prefix openssl@3)" >> "$GITHUB_ENV"
+          fi
           git init -q "$RUNNER_TEMP/core"
           git -C "$RUNNER_TEMP/core" fetch -q --depth=1 --no-tags https://github.com/QuanuX/HiveDB.git 66db72650dbe1782bf58026189e5ab5529540763
           git -C "$RUNNER_TEMP/core" checkout --detach FETCH_HEAD
       - name: Check SDV with synthetic fixtures
         run: bash modules/sdv-hivedb/tests/verify.sh "$RUNNER_TEMP/core" "$RUNNER_TEMP/proof"
+      - name: Validate source dependency and test inventories
+        run: |
+          cmake -P tests/mvp-dependencies/verify.cmake
+          cmake -P tests/release-qualification/verify.cmake
+          cmake -P cmake/VerifyMVPReleaseIdentities.cmake
       - name: Check source admission and generated inventory
         run: |
           set -euo pipefail
@@ -57,3 +73,18 @@ jobs:
           cmake --build "$RUNNER_TEMP/validator" --target symphony-validator --parallel 2
           "$RUNNER_TEMP/validator/symphony-validator" check --repo "$PWD" --json > "$RUNNER_TEMP/admission.json"
           test -z "$(git status --porcelain)"
+      - name: Qualify native SBV and the installed SDV capture through recovery
+        run: |
+          set -euo pipefail
+          sh .github/scripts/prepare-mvp-dependencies.sh "$RUNNER_TEMP/ext"
+          bash modules/sdv-hivedb/tests/qualify-sbv.sh "$RUNNER_TEMP/proof/full" "$RUNNER_TEMP/ext/prefix" "$RUNNER_TEMP/sbv"
+          test -z "$(git status --porcelain)"
+      - name: Report the failed process stage
+        if: failure()
+        run: |
+          if [[ -d "$RUNNER_TEMP/sbv/process/logs" ]]; then
+            for log in "$RUNNER_TEMP"/sbv/process/logs/*.log; do
+              echo "Stage $(basename "$log")"
+              tail -n 5 "$log" | cut -c1-240
+            done
+          fi

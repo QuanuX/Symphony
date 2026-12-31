@@ -475,8 +475,8 @@ func main() {
 	if len(os.Args) > 1 && os.Args[1] == "--target" {
 		os.Exit(dropReply())
 	}
-	if len(os.Args) != 3 {
-		fmt.Fprintln(os.Stderr, "usage: qualify PREFIX WORK")
+	if len(os.Args) != 3 && len(os.Args) != 4 {
+		fmt.Fprintln(os.Stderr, "usage: qualify PREFIX WORK [SDV_BRIDGE_SHA256]")
 		os.Exit(2)
 	}
 	prefix, work = os.Args[1], os.Args[2]
@@ -507,7 +507,19 @@ func main() {
 	evidence["go_dependency_verification"] = "go mod verify before and after isolated readonly builds"
 	evidence["go_module_inputs"] = object{"qxctl_go_mod": digest(filepath.Join(work, "qxctl-source", "go.mod")), "qxctl_go_sum": digest(filepath.Join(work, "qxctl-source", "go.sum")), "adapter_go_mod": digest(filepath.Join(work, "adapter-source", "go.mod"))}
 	evidence["profile_observation_files"] = []string{"outputs/host.txt", "outputs/os-release.txt", "outputs/compiler-version.txt", "outputs/cmake-version.txt", "outputs/go-version.txt", "outputs/source-commit.txt", "outputs/source-working-diff.txt"}
+	if len(os.Args) == 4 {
+		bridge := filepath.Join(work, "bin", "sdv-sbv-bridge")
+		check(digest(bridge) == os.Args[3], "selected SDV provider bridge unchanged")
+		report := read(path("sdv-bridge.json"))
+		source := digest(path("fixture.dbn"))
+		check(source == digest(path("original.dbn")) && validSDVReport(report, source), "SDV admitted the exact 15-event prefix and excluded the late arrival")
+		evidence["sdv_bridge"] = report
+		obj(evidence["executables"])["sdv_bridge"] = os.Args[3]
+	}
 	census()
+	if len(os.Args) == 4 {
+		check(obj(evidence["sdv_bridge"])["source_sha256"] == obj(evidence["data"])["source_sha256"], "installed SBV consumed the verified SDV dataset")
+	}
 	queuedCancel()
 	durableCompletion()
 	barrier("running-cancel", false, false)
@@ -515,4 +527,24 @@ func main() {
 	checkFailureCleanup()
 	evidence["status"] = "passed"
 	fmt.Printf("SBV installed boundary: %d assertions passed; no skipped cases\n", len(checks))
+}
+
+// The qualification input has a known SHA-256. Check both the fixture and the
+// captured prefix, independently of the strategy's result representation.
+func validSDVReport(report object, source string) bool {
+	if report["read_route"] != "standby" || report["source_sha256"] != source || source != "5713e6d063a7c899cd2cf8a0d3b1da3ea9186e91cda9da33e96d667ddc709f12" {
+		return false
+	}
+	for name, want := range map[string]json.Number{"format_version": "1", "captured_events": "16", "known_through": "15", "delivered_events": "15", "rejected_future_reads": "15", "output_bytes": "1200"} {
+		if report[name] != want {
+			return false
+		}
+	}
+	for _, key := range []string{"metadata_root", "event_root", "cut_sha256", "expanded_cut_sha256"} {
+		s, ok := report[key].(string)
+		if !ok || len(s) != 64 || strings.Trim(s, "0123456789abcdef") != "" {
+			return false
+		}
+	}
+	return report["cut_sha256"] != report["expanded_cut_sha256"] && report["metadata_root"] != report["event_root"]
 }

@@ -17,3 +17,9 @@ The comparison returns the first structural difference in declared order. It can
 ## Qualifications
 
 Test the [provider contract](sdk/include/sdv/conformance.hpp) and use [replay tests](replay/tests/) to check invalid coverage, changed evidence, permissions, delayed events and native callback boundaries. The host may use the C++ API independently of the read-only CLI. These linked interfaces are experimental and do not grant administrator or service access.
+
+## Optional read failover
+
+A [closed HiveDB pair](sdk/README.md) binds two host-controlled local directories to one authenticated dataset, stream, epoch, file and complete head receipt. Require primary authorization on each read and a separate policy for standby. Only an absent primary directory before a read allows selection of standby. Verify the selected manifest and all referenced records before exposing any row. A miss, denial, malformed source or stale receipt cannot justify trying a different copy. Switching is one-way until explicit host reselection. Keep admitted images immutable and the parent directories under trusted host control throughout the session.
+
+The [installed execution check](replay/tests/launch/) exercises that switch before an SBV run and binds the exact input digest to the result. It uses closed local copies. No writer promotion, replica election or automatic job restart is available through this interface.
